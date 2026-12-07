@@ -4,6 +4,7 @@
   - 元の寿司GIF（zip）: ~/Desktop/個人/宣材写真・撮影素材/ の「お寿司.zip」「お寿司2.zip」
   - 追加素材        : 追加素材/out/*.webp（process_assets.py と make_shari.py が作る）
   - ランク基準      : src/rank_th.json（node calibrate_rank.js が作る）
+  - みんなのランキング: src/online.json（{"url": Supabase の Project URL, "key": 公開用の anon key}）。無ければ端末内のランキングだけ
 """
 import base64, json, os, re, zipfile
 
@@ -30,12 +31,16 @@ if os.path.isdir(OUT_DIR):
 words = open(os.path.join(HERE, 'src', 'words.js'), encoding='utf-8').read()
 zukan = open(os.path.join(HERE, 'src', 'zukan.js'), encoding='utf-8').read()
 rank = open(os.path.join(HERE, 'src', 'rank_th.json'), encoding='utf-8').read()
+online_p = os.path.join(HERE, 'src', 'online.json')
+online = json.dumps(json.load(open(online_p, encoding='utf-8'))) if os.path.exists(online_p) else 'null'
 tpl = open(os.path.join(HERE, 'src', 'game.template.html'), encoding='utf-8').read()
 out = (tpl.replace('__WORDS__', words).replace('__RANK_TH__', rank).replace('__ZUKAN__', zukan)
+          .replace('__ONLINE__', online)
           .replace('__SUSHI_DATA__', json.dumps(data, ensure_ascii=False)))
 open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(out)
 
-# Artifact 用：<html>/<head>/<body> の外枠を外し、暗色固定にする
+# Artifact 用：<html>/<head>/<body> の外枠を外し、暗色固定にする。みんなのランキングはつながない
+out = out.replace('const ONLINE = ' + online + ';', 'const ONLINE = null;')
 title = re.search(r'<title>.*?</title>', out, re.S).group(0)
 style = re.search(r'<style>.*?</style>', out, re.S).group(0).replace('<style>', '<style>\n:root{color-scheme:dark}\n', 1)
 body = re.search(r'<body>(.*)</body>', out, re.S).group(1)

@@ -141,8 +141,11 @@ kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px sol
   box-shadow:0 0 28px #ff2d95,0 6px 0 #7a0040;cursor:pointer;animation:bump2 .7s ease-in-out infinite alternate}
 @keyframes bump2{to{transform:scale(1.08)}}
 #hiline{margin-top:8px;color:var(--gold);font-size:clamp(14px,1.6vw,22px)}
-#rmode{font-size:clamp(11px,1.3vw,16px);color:var(--cyan);letter-spacing:.15em;margin-bottom:4px}
-#nextrank{font-size:clamp(14px,1.8vw,24px);color:var(--cyan);margin:2px 0 6px}
+#rmode{font-size:clamp(13px,1.4vw,17px);color:var(--cyan);letter-spacing:.1em;margin-bottom:6px}
+#nextrank{font-size:clamp(15px,1.8vw,22px);color:#fff;margin:6px 0 2px}
+#nextrank b{color:var(--yellow)}
+#ladderbox{margin:2px 0 4px;font-size:13px}
+#ladderbox summary{cursor:pointer;color:var(--cyan);font-weight:700;list-style-position:inside}
 #ladder{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(92vw,920px);margin:6px 0}
 #ladder span{font-size:clamp(11px,1.25vw,16px);padding:3px 10px;border-radius:20px;border:2px solid #fff3;color:#fff7}
 #ladder span.on{border-color:var(--gold);color:#fff;background:#ffc83d22}
@@ -150,11 +153,14 @@ kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px sol
 #rank{font-size:clamp(44px,8vw,110px);line-height:1;font-style:italic;-webkit-text-stroke:4px #1a0020;paint-order:stroke fill;color:var(--yellow);
   filter:drop-shadow(0 0 24px #ff2d95);animation:stamp .6s cubic-bezier(.2,1.8,.4,1) .9s both}
 @keyframes stamp{0%{opacity:0;transform:scale(5) rotate(-15deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
-#rcm{font-size:clamp(16px,2.2vw,30px);color:#ffd0ec;margin:6px 0 16px}
-#rscore{font-size:clamp(44px,7vw,100px);line-height:1;text-shadow:0 0 24px var(--pink);font-variant-numeric:tabular-nums}
-#newhi{color:var(--yellow);font-size:clamp(20px,3vw,40px);animation:blink .5s steps(2) infinite;height:1.3em}
-#stats{display:grid;grid-template-columns:repeat(5,auto);gap:10px 34px;margin:12px 0 4px;font-size:clamp(14px,1.8vw,24px)}
-#stats i{display:block;font-style:normal;font-size:.6em;color:var(--cyan);letter-spacing:.2em}
+#rcm{font-size:clamp(15px,1.9vw,24px);color:#ffd0ec;margin:8px 0 10px}
+#rscore{font-size:clamp(44px,7vw,92px);line-height:1;text-shadow:0 0 24px var(--pink);font-variant-numeric:tabular-nums}
+#rscore::after{content:' 点';font-size:.35em}
+#newhi{color:var(--yellow);font-size:clamp(18px,2.4vw,30px);animation:blink .5s steps(2) infinite;margin-top:2px}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;margin:12px 0 4px;font-size:clamp(16px,1.9vw,23px);font-variant-numeric:tabular-nums}
+#stats>div{background:#ffffff0f;border:1px solid #ffffff22;border-radius:12px;padding:6px 4px}
+#stats i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.08em;margin-bottom:2px}
+@media (max-width:620px){#stats{grid-template-columns:repeat(2,1fr)}}
 /* 大将 */
 #chef{position:absolute;right:2vw;bottom:176px;width:clamp(110px,13vw,190px);pointer-events:none}
 #chef .csvg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 14px #0009);animation:cbob 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
@@ -294,20 +300,22 @@ a.mbtn{text-decoration:none;display:inline-block}
 #rkentry .go{background:linear-gradient(#ff2d95,#ff7a2d);border-color:#ffe14d}
 #rkmsg{min-height:1.2em;font-size:13px;color:var(--cyan)}
 /* 結果画面の解放 */
-#result{overflow-y:auto;justify-content:flex-start;padding:10px 0 84px}
-#result>:first-child{margin-top:auto}
-#result>#stats{margin-bottom:auto}
+#result{overflow-y:auto;justify-content:flex-start;padding:12px 0 96px;background:#06010be0}
+#rcard{margin:auto 0;width:min(880px,94vw);display:flex;flex-direction:column;align-items:center;flex:none;
+  background:#140619;border:2px solid #ffffff2a;border-radius:22px;padding:14px 22px 16px;box-shadow:0 0 60px #000}
 #newhi:empty{display:none}
-@media (max-height:760px){#ladder{display:none}#rank{font-size:clamp(36px,6vw,76px)}#rscore{font-size:clamp(36px,5.5vw,70px)}#rcm{margin:2px 0 6px}#stats{margin-top:6px;gap:4px 28px}#unlocks{max-height:20vh}}
-#unlocks{width:min(900px,94vw);margin:8px 0 4px;max-height:24vh;overflow-y:auto;font-size:clamp(12px,1.4vw,16px)}
+@media (max-height:760px){#rank{font-size:clamp(36px,6vw,72px)}#rscore{font-size:clamp(36px,5.5vw,66px)}#rcm{margin:4px 0 6px}}
+#unlocks{width:100%;margin:10px 0 0;padding-top:8px;border-top:1px solid #ffffff22;font-size:clamp(13px,1.4vw,16px)}
+#unlocks:empty{display:none}
 #unlocks .urow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;margin:3px 0}
 #unlocks .uh{font-weight:900;margin-right:4px}
 #unlocks .chip2{padding:1px 10px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff33;font-weight:700}
 #unlocks .big .chip2{background:var(--pink);border-color:var(--yellow);font-size:1.15em;box-shadow:0 0 12px var(--pink)}
 #unlocks .ng .uh{color:#b6ff3b}#unlocks .nn .uh{color:var(--cyan)}#unlocks .big .uh{color:var(--yellow)}
-#rbtns{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:10px 12px 14px;
+#rbtns{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 96px 14px;
   background:linear-gradient(#0000,#000c 40%);pointer-events:auto}
-#rbtns .mbtn{font-size:clamp(15px,1.8vw,22px);padding:8px 24px}
+#rbtns .mbtn{font-size:clamp(14px,1.5vw,19px);padding:7px 16px;text-decoration:none}
+@media (max-width:700px){#rbtns{position:static;flex:none;background:none;padding:12px 8px 60px}#rbtns .mbtn{padding:6px 12px}#rbtns kbd{display:none}#result{padding-bottom:0}}
 #rbtns .go{background:linear-gradient(#ff2d95,#ff7a2d);border-color:#ffe14d;box-shadow:0 0 18px #ff2d95}
 /* 図鑑登録のお知らせ（プレイ中） */
 #toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#1d0a27ee;border:2px solid var(--gold);border-radius:30px;padding:6px 20px;font-size:clamp(14px,1.7vw,20px);opacity:0;white-space:nowrap;z-index:20}
@@ -434,18 +442,20 @@ a.mbtn{text-decoration:none;display:inline-block}
   </div>
 
   <div class="layer screen hidden" id="result">
-    <div id="rcm"></div>
+   <div id="rcard">
     <div id="rmode"></div>
     <div id="rank"></div>
-    <div id="nextrank"></div>
-    <div id="ladder"></div>
+    <div id="rcm"></div>
     <div id="rscore">0</div>
     <div id="newhi"></div>
+    <div id="nextrank"></div>
+    <details id="ladderbox"><summary>ランクの一覧を見る</summary><div id="ladder"></div></details>
     <div id="rkentry" class="hidden"><div id="rkhead"></div>
       <div class="row"><input id="rkname" type="text" maxlength="10" placeholder="名前（10文字まで）" autocomplete="off" spellcheck="false"><button class="mbtn go" type="button" id="rkok">登録<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rkskip">登録しない</button></div>
       <div id="rkmsg"></div></div>
-    <div id="unlocks"></div>
     <div id="stats"></div>
+    <div id="unlocks"></div>
+   </div>
     <div id="rbtns"><button class="mbtn go" type="button" id="rAgain">▶ もう一回<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rTitle">🏠 タイトルへ<kbd>Esc</kbd></button><button class="mbtn" type="button" id="rZukan">📖 図鑑<kbd>Z</kbd></button><button class="mbtn" type="button" id="rRank">🏆 ランキング<kbd>L</kbd></button><button class="mbtn xshare" type="button" id="rShare">𝕏 で共有<kbd>S</kbd></button><a class="mbtn ofuse hidden" target="_blank" rel="noopener">💌 楽しかったら作者を応援</a></div>
   </div>
   <div class="layer screen ov hidden" id="zukan">
@@ -466,11 +476,12 @@ a.mbtn{text-decoration:none;display:inline-block}
   <div class="layer screen ov hidden" id="ranking">
     <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
     <h2>ランキング</h2>
+    <div class="rktabs" id="rksrc"><button class="mbtn" type="button" data-rs="web">🌏 今月のみんな</button><button class="mbtn" type="button" data-rs="local">📱 この端末</button></div>
     <div class="rktabs"><button class="mbtn" type="button" data-rm="norm">ノーマル</button><button class="mbtn" type="button" data-rm="jou">ごきげんよう</button><button class="mbtn" type="button" data-rm="dopa">ドパ全開</button><button class="mbtn" type="button" data-rm="mix">ごちゃ混ぜ</button></div>
     <div class="rktabs"><button class="mbtn" type="button" data-rc="0">梅</button><button class="mbtn" type="button" data-rc="1">竹</button><button class="mbtn" type="button" data-rc="2">松</button></div>
     <div id="rktitle"></div>
     <table id="rktable"></table>
-    <p id="rknote">各モード・コースのトップ20です。記録はこの端末（ブラウザ）に保存され、「記録の引き継ぎ」のコードにも入ります。</p>
+    <p id="rknote"></p>
   </div>
   <div class="layer screen ov hidden" id="xfer">
     <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
@@ -1691,7 +1702,7 @@ function showResult() {
   $('#game').classList.add('hidden'); $('#result').classList.remove('hidden'); G.scene = 'result';
   $('#rank').textContent = r[1]; $('#rcm').textContent = r[2];
   $('#rmode').textContent = `${MODES[G.mode].name} ／ ${['梅', '竹', '松'][G.course]} ／ シャリ：${SHARIS[G.shari]}`;
-  $('#nextrank').textContent = godMiss ? `点は寿司神ライン！ でも正確率 ${acc}%。寿司神は正確率 ${GOD_ACC}% 以上が条件` : ri < 11 ? `次のランク「${RANK_NAMES[ri + 1][0]}」まで あと ${(th[ri + 1] - sc).toLocaleString()} 点` + (ri === 10 ? `（正確率 ${GOD_ACC}% 以上も必要）` : '') : '最高ランク到達！';
+  $('#nextrank').innerHTML = godMiss ? `点は寿司神ライン！ でも正確率 <b>${acc}%</b>。寿司神は正確率 ${GOD_ACC}% 以上が条件` : ri < 11 ? `次のランク「<b>${RANK_NAMES[ri + 1][0]}</b>」まで あと <b>${(th[ri + 1] - sc).toLocaleString()}</b> 点` + (ri === 10 ? `（正確率 ${GOD_ACC}% 以上も必要）` : '') : '最高ランク到達！';
   $('#ladder').innerHTML = RANK_NAMES.map((n, i) => `<span class="${i === ri ? 'cur' : i < ri ? 'on' : ''}">${n[0]} ${th[i].toLocaleString()}</span>`).join('');
   $('#newhi').textContent = isHi ? '★ NEW RECORD!! ★' : '';
   $('#stats').innerHTML = [['最高コンボ', G.maxCombo], ['正確率', acc + '%'], ['ミス', G.miss], ['流れた', G.flowed], ['握った数', G.words],
@@ -1742,47 +1753,112 @@ function selShari(x) {
   G.shari = x; $('#locknote').textContent = ''; paintSel(); saveSel(); if (AC) tone(300 + Object.keys(SHARIS).indexOf(x) * 90, AC.currentTime, .12, 'triangle', .12);
 }
 
-/* ===================== ランキング（モード×コースごとのトップ20。この端末に保存し、引き継ぎコードにも入る） ===================== */
+/* ===================== ランキング =====================
+   みんな：毎月の共通ランキング（Supabase の scores 表。日本時間の毎月1日0時から数え直す）
+   この端末：モード×コースごとのトップ20。この端末に保存し、引き継ぎコードにも入る */
 const RK_MAX = 20, CN = ['梅', '竹', '松'];
+const ONLINE = {"url": "https://uufacyitmwxzblscpltd.supabase.co", "key": "sb_publishable_HkyZ0_2u_8WudPJStP5QeQ_MXYRUwTf"};   // {url, key}。build.py が src/online.json から入れる。無ければ null（この端末のランキングだけ）
 const escH = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rkKey = (m = G.mode, c = G.course) => m + '_' + c;
 const rkList = (m, c) => Array.isArray(SV.rk[rkKey(m, c)]) ? SV.rk[rkKey(m, c)] : [];
-const rkQualify = (sc, m, c) => { const l = rkList(m, c); return sc > 0 && (l.length < RK_MAX || sc > l[l.length - 1].s); };
-let rkPend = null, rkView = { m: 'norm', c: 1, hl: -1 };
-function rkPrepare(sc) { // 結果画面：トップ20に入っていたら名前の登録欄を出す
-  const box = $('#rkentry'), q = rkQualify(sc, G.mode, G.course);
-  rkPend = q ? { s: sc, m: G.mode, c: G.course, r: G.rankName, a: G.acc } : null;
-  if (!q) { box.classList.add('hidden'); return; }
-  const l = rkList(G.mode, G.course), pos = l.filter(e => e.s >= sc).length + 1;
-  $('#rkhead').textContent = `🏆 ${MODES[G.mode].name}・${CN[G.course]} のランキング ${pos}位 に入りました！ 名前を登録してください`;
-  $('#rkname').value = SV.nm || ''; $('#rkmsg').textContent = '';
-  box.classList.remove('hidden');
-  setTimeout(() => { if (rkPend && G.scene === 'result') { const i = $('#rkname'); i.focus(); i.select(); } }, 400);
+const rkFits = (sc, l) => sc > 0 && (l.length < RK_MAX || sc > l[l.length - 1].s);
+const rkQualify = (sc, m, c) => rkFits(sc, rkList(m, c));
+const rkPos = (sc, l) => l.filter(e => e.s >= sc).length + 1;
+let rkPend = null, rkView = { src: ONLINE ? 'web' : 'local', m: 'norm', c: 1, hl: -1 };
+
+// 今月（日本時間）。start は月初めの時刻（UTC 表記）
+function rkMonth() { const j = new Date(Date.now() + 9 * 36e5), y = j.getUTCFullYear(), m = j.getUTCMonth(); return { y, m: m + 1, start: new Date(Date.UTC(y, m, 1) - 9 * 36e5).toISOString() }; }
+const jstDay = t => new Date(new Date(t).getTime() + 9 * 36e5).toISOString().slice(0, 10);
+// 新しい形式の公開キー（sb_publishable_…）は apikey だけで送る。古い形式（eyJ…）は Authorization にも入れる
+const webHead = extra => Object.assign({ apikey: ONLINE.key }, ONLINE.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + ONLINE.key } : {}, extra || {});
+const webCache = {};
+async function webTop(m, c, fresh) {
+  const k = rkMonth().start + m + c, hit = webCache[k];
+  if (!fresh && hit && Date.now() - hit.t < 20000) return hit.l;
+  const q = `${ONLINE.url}/rest/v1/scores?select=id,name,score,rank,acc,created_at&mode=eq.${m}&course=eq.${c}`
+    + `&created_at=gte.${encodeURIComponent(rkMonth().start)}&order=score.desc,created_at.asc&limit=${RK_MAX}`;
+  const r = await fetch(q, { headers: webHead() }); if (!r.ok) throw new Error('get ' + r.status);
+  const l = (await r.json()).map(e => ({ n: e.name, s: e.score, r: e.rank, a: +e.acc, d: jstDay(e.created_at), id: 'w' + e.id }));
+  webCache[k] = { t: Date.now(), l }; return l;
 }
-function rkSubmit() {
-  if (!rkPend) return;
+async function webPost(p, name) {
+  const r = await fetch(`${ONLINE.url}/rest/v1/scores?select=id`, { method: 'POST', headers: webHead({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+    body: JSON.stringify({ mode: p.m, course: p.c, name, score: p.s, rank: p.r, acc: p.a }) });
+  if (!r.ok) throw new Error('post ' + r.status);
+  const row = (await r.json())[0]; for (const k in webCache) delete webCache[k]; return 'w' + row.id;
+}
+// ふさわしくない名前。ひらがな・カタカナ、全角・半角、大文字・小文字、間の空白や記号の違いを無視して調べる
+const NG = ['しね', 'ころす', 'ころせ', 'ちんこ', 'ちんぽ', 'まんこ', 'せっくす', 'れいぷ', 'うんこ', 'きちがい', 'がいじ', 'かたわ', 'つんぼ', 'めくら',
+  '死ね', '殺', '氏ね', 'sex', 'fuck', 'shit', 'dick', 'pussy', 'nigg', 'rape', 'http', 'www'];
+const ngNorm = t => t.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s・\-_.。、ー〜~!！?？*＊]/g, '');
+const isNG = t => { const n = ngNorm(t); return NG.some(w => n.includes(ngNorm(w))); };
+
+function rkPrepare(sc) { // 結果画面：ランキングに入っていたら名前の登録欄を出す
+  const box = $('#rkentry'), p = { s: sc, m: G.mode, c: G.course, r: G.rankName, a: G.acc, local: rkQualify(sc, G.mode, G.course), web: false };
+  rkPend = p.local ? p : null; box.classList.add('hidden');
+  const show = () => {
+    const mc = `${MODES[p.m].name}・${CN[p.c]}`;
+    $('#rkhead').textContent = p.web ? `🏆 ${rkMonth().m}月のみんなのランキング（${mc}）${p.wpos}位 に入りました！ 名前を登録してください`
+      : `🏆 この端末のランキング（${mc}）${rkPos(sc, rkList(p.m, p.c))}位 に入りました！ 名前を登録してください`;
+    if (!box.classList.contains('hidden')) return;
+    $('#rkname').value = SV.nm || ''; $('#rkmsg').textContent = ''; box.classList.remove('hidden');
+    setTimeout(() => { if (rkPend === p && G.scene === 'result') { const i = $('#rkname'); i.focus(); i.select(); } }, 400);
+  };
+  if (p.local) show();
+  if (ONLINE && sc > 0) webTop(p.m, p.c, true).then(l => {
+    if (!rkFits(sc, l) || rkPend !== (p.local ? p : null) || G.scene !== 'result') return;   // 入らない／もう登録した・登録しないを選んだ
+    p.web = true; p.wpos = rkPos(sc, l); rkPend = p; show();
+  }).catch(() => {});
+}
+async function rkSubmit() {
+  const p = rkPend; if (!p || p.busy) return;
   const name = $('#rkname').value.replace(/\s+/g, ' ').trim().slice(0, 10);
   if (!name) { $('#rkmsg').textContent = '名前を1文字以上入れてください'; $('#rkname').focus(); return; }
-  const e = { n: name, s: rkPend.s, r: rkPend.r, a: rkPend.a, d: new Date().toISOString().slice(0, 10), id: Date.now() };
-  const l = rkList(rkPend.m, rkPend.c).concat([e]).sort((x, y) => y.s - x.s || x.id - y.id).slice(0, RK_MAX);
-  SV.rk[rkKey(rkPend.m, rkPend.c)] = l; SV.nm = name; persist();
-  rkView = { m: rkPend.m, c: rkPend.c, hl: e.id }; rkPend = null;
+  if (isNG(name)) { $('#rkmsg').textContent = 'その名前は使えません。別の名前にしてください'; $('#rkname').focus(); return; }
+  SV.nm = name;
+  let hl = -1, src = 'local';
+  if (p.local && !p.saved) {
+    const e = { n: name, s: p.s, r: p.r, a: p.a, d: jstDay(Date.now()), id: Date.now() };
+    SV.rk[rkKey(p.m, p.c)] = rkList(p.m, p.c).concat([e]).sort((x, y) => y.s - x.s || x.id - y.id).slice(0, RK_MAX); p.saved = e.id;
+  }
+  if (p.saved) hl = p.saved;
+  persist();
+  if (p.web) {
+    p.busy = true; $('#rkmsg').textContent = '送信中…';
+    try { hl = await webPost(p, name); src = 'web'; }
+    catch (e) { p.busy = false; if (!p.local) { $('#rkmsg').textContent = '送れませんでした。通信を確かめて、もう一度「登録」を押してください'; return; } }
+  }
+  if (rkPend !== p || G.scene !== 'result') return;
+  rkView = { src, m: p.m, c: p.c, hl }; rkPend = null;
   $('#rkname').blur(); $('#rkentry').classList.add('hidden');
   openRank(true);
 }
 function openRank(keep) {
-  if (!keep) rkView = { m: G.mode, c: G.course, hl: -1 };
+  if (!keep) rkView = { src: ONLINE ? 'web' : 'local', m: G.mode, c: G.course, hl: -1 };
   openOv('ranking'); renderRank();
 }
-function renderRank() {
+let rkReq = 0;
+async function renderRank() {
+  if (!ONLINE) rkView.src = 'local';
+  $('#rksrc').classList.toggle('hidden', !ONLINE);
+  document.querySelectorAll('[data-rs]').forEach(e => e.classList.toggle('sel', e.dataset.rs === rkView.src));
   document.querySelectorAll('[data-rm]').forEach(e => e.classList.toggle('sel', e.dataset.rm === rkView.m));
   document.querySelectorAll('[data-rc]').forEach(e => e.classList.toggle('sel', +e.dataset.rc === rkView.c));
-  const l = rkList(rkView.m, rkView.c);
-  $('#rktitle').textContent = `${MODES[rkView.m].name} ・ ${CN[rkView.c]}`;
-  $('#rktable').innerHTML = l.length ? '<tr><th>順位</th><th>名前</th><th>スコア</th><th>ランク</th><th>正確率</th><th>日付</th></tr>' + l.map((e, i) => {
+  const web = rkView.src === 'web', mo = rkMonth(), mc = `${MODES[rkView.m].name} ・ ${CN[rkView.c]}`;
+  $('#rktitle').textContent = web ? `${mo.y}年${mo.m}月 みんなのランキング ・ ${mc}` : `この端末のランキング ・ ${mc}`;
+  $('#rknote').textContent = web ? '今月のトップ20です。日本時間の毎月1日 0時にリセットされ、また0から競います。'
+    : '各モード・コースのトップ20です。記録はこの端末（ブラウザ）に保存され、「記録の引き継ぎ」のコードにも入ります。';
+  let l = rkList(rkView.m, rkView.c);
+  const id = ++rkReq;
+  if (web) {
+    $('#rktable').innerHTML = '<tr><td class="empty">読み込み中…</td></tr>';
+    try { l = await webTop(rkView.m, rkView.c); } catch (e) { if (id === rkReq) $('#rktable').innerHTML = '<tr><td class="empty">ランキングを読み込めませんでした。通信を確かめて、もう一度開いてください。</td></tr>'; return; }
+    if (id !== rkReq) return;
+  }
+  $('#rktable').innerHTML = l.length ? '<tr><th>順位</th><th>名前</th><th>スコア</th><th>ランク</th><th>正確率</th><th>日付</th></tr>' + l.map(e => {
     const no = l.filter(x => x.s > e.s).length + 1;
     return `<tr class="${e.id === rkView.hl ? 'me' : ''}${no <= 3 ? ' top' + no : ''}"><td>${no}</td><td class="nm">${escH(e.n)}</td><td class="sc">${(+e.s || 0).toLocaleString()}</td><td>${escH(e.r || '')}</td><td>${+e.a || 0}%</td><td>${escH(e.d || '')}</td></tr>`;
-  }).join('') : '<tr><td class="empty">まだ記録がありません。トップ20に入ると名前を登録できます。</td></tr>';
+  }).join('') : `<tr><td class="empty">${web ? 'まだ今月の記録がありません。一番乗りのチャンスです！' : 'まだ記録がありません。トップ20に入ると名前を登録できます。'}</td></tr>`;
   const me = $('#rktable tr.me'); if (me) me.scrollIntoView({ block: 'center' });
 }
 
@@ -2026,6 +2102,7 @@ $('#shGo').addEventListener('click', shareGo);
 $('#shSave').addEventListener('click', shareSave);
 $('#rkok').addEventListener('click', rkSubmit);
 $('#rkskip').addEventListener('click', () => { rkPend = null; $('#rkname').blur(); $('#rkentry').classList.add('hidden'); });
+document.querySelectorAll('[data-rs]').forEach(e => e.addEventListener('click', () => { rkView.src = e.dataset.rs; renderRank(); }));
 document.querySelectorAll('[data-rm]').forEach(e => e.addEventListener('click', () => { rkView.m = e.dataset.rm; renderRank(); }));
 document.querySelectorAll('[data-rc]').forEach(e => e.addEventListener('click', () => { rkView.c = +e.dataset.rc; renderRank(); }));
 document.querySelectorAll('[data-close]').forEach(e => e.addEventListener('click', closeOv));
