@@ -199,6 +199,9 @@ kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px sol
 .mbtn{font:inherit;font-size:clamp(14px,1.6vw,20px);color:#fff;background:#271032;border:3px solid #ffffff55;border-radius:30px;padding:6px 20px;cursor:pointer}
 .mbtn:hover{border-color:var(--yellow);background:#33153f}
 .mbtn kbd{margin-left:6px}
+a.mbtn{text-decoration:none;display:inline-block}
+.mbtn.ofuse{border-color:#ff9ecf;background:#3a1030}
+.mbtn.ofuse:hover{border-color:var(--yellow);background:#4a1640}
 #locknote{min-height:1.4em;margin-top:4px;font-size:clamp(12px,1.4vw,17px);color:var(--cyan)}
 /* 図鑑・引き継ぎ */
 .ov{z-index:30;background:#0c0414f2;justify-content:flex-start;overflow-y:auto;padding:18px 0 30px}
@@ -381,7 +384,7 @@ kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px sol
     <div id="sumline"></div>
     <div id="start">▶ スタート！<small>Enter / Space</small></div>
     <div id="progline"></div>
-    <div id="menu"><button class="mbtn" id="bZukan" type="button">📖 お寿司図鑑<kbd>Z</kbd></button><button class="mbtn" id="bRank" type="button">🏆 ランキング<kbd>L</kbd></button><button class="mbtn" id="bXfer" type="button">💾 記録の引き継ぎ<kbd>X</kbd></button></div>
+    <div id="menu"><button class="mbtn" id="bZukan" type="button">📖 お寿司図鑑<kbd>Z</kbd></button><button class="mbtn" id="bRank" type="button">🏆 ランキング<kbd>L</kbd></button><button class="mbtn" id="bXfer" type="button">💾 記録の引き継ぎ<kbd>X</kbd></button><a class="mbtn ofuse hidden" target="_blank" rel="noopener">💌 作者を応援する</a></div>
     <details id="howto"><summary>あそびかた・操作</summary>
       <p>寿司が左へ流れきる前に、お題をローマ字で打ち切ります。打ち間違えるとコンボが切れます。梅→竹→松の順にレーンが速くなり、竹と松はミスで残り時間が減ります。松は流すとコンボも切れ、ミスありで打ち切った言葉にはボーナスが付きません。</p>
       <p>寿司神になれるのは、とびきり速くて正確率98%以上の人だけです。</p>
@@ -406,7 +409,7 @@ kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px sol
       <div id="rkmsg"></div></div>
     <div id="unlocks"></div>
     <div id="stats"></div>
-    <div id="rbtns"><button class="mbtn go" type="button" id="rAgain">▶ もう一回<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rTitle">🏠 タイトルへ<kbd>Esc</kbd></button><button class="mbtn" type="button" id="rZukan">📖 図鑑<kbd>Z</kbd></button><button class="mbtn" type="button" id="rRank">🏆 ランキング<kbd>L</kbd></button></div>
+    <div id="rbtns"><button class="mbtn go" type="button" id="rAgain">▶ もう一回<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rTitle">🏠 タイトルへ<kbd>Esc</kbd></button><button class="mbtn" type="button" id="rZukan">📖 図鑑<kbd>Z</kbd></button><button class="mbtn" type="button" id="rRank">🏆 ランキング<kbd>L</kbd></button><a class="mbtn ofuse hidden" target="_blank" rel="noopener">💌 楽しかったら作者を応援</a></div>
   </div>
   <div class="layer screen ov hidden" id="zukan">
     <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
@@ -452,6 +455,8 @@ kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px sol
 
 <script>
 'use strict';
+/* 作者への応援リンク（OFUSE）。空のときはボタンを出さない */
+const OFUSE_URL = 'https://ofuse.me/ot0ya';
 const SUSHI_DATA = __SUSHI_DATA__;
 
 /* ===================== 素材 ===================== */
@@ -744,6 +749,7 @@ function bgmTick() {
 
 /* ===================== 状態 ===================== */
 const $ = s => document.querySelector(s);
+if (OFUSE_URL) document.querySelectorAll('a.ofuse').forEach(a => { a.href = OFUSE_URL; a.classList.remove('hidden'); });
 const G = { scene: 'title', course: 1, mode: 'norm', shari: 'su', kt: [], peak: 0, newGot: [], score: 0, combo: 0, maxCombo: 0, miss: 0, keys: 0, words: 0, perfect: 0, time: 60,
   fever: 0, nextFever: 30, m: null, word: null, wordMiss: false, bag: [], cdT: 0, cdStep: -1, lastSec: 99, elapsed: 0, feverCount: 0, wordT: 0, wordDur: 5, dishX: 99999, flowed: 0 };
 /* ===================== 記録（このブラウザの localStorage に1つのまとまりで保存） ===================== */
