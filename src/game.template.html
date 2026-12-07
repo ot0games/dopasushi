@@ -63,6 +63,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #jp .c.d{background:linear-gradient(#ffc9e6,#ff5aa8 70%,#c2186b);-webkit-background-clip:text;background-clip:text}
 #kana{font-size:clamp(16px,2vw,28px);color:#ffe3f3;letter-spacing:.16em;margin:0 0 0;text-shadow:0 0 10px #ff2d95,0 2px 0 #1a0020}
 #kana .kd{color:#ff7ac0;opacity:.6}
+#jp,#kana,#romaji{white-space:nowrap}
 #romaji{font-family:"SF Pro Rounded","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,62px);
   letter-spacing:.09em;line-height:1.15;background:#1d1209;border:3px solid #ff2d95;border-radius:18px;display:inline-block;padding:4px 30px 10px;
   box-shadow:0 7px 0 #0009,0 0 26px #ff2d9599;min-width:30%}
@@ -102,22 +103,45 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* title / result */
 .screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:auto;
   background:radial-gradient(#1a003388,#000000cc)}
-#logo{font-size:clamp(70px,14vw,220px);line-height:1;font-style:italic;-webkit-text-stroke:3px #1a0020;paint-order:stroke fill;
+#logo{font-size:clamp(46px,7vw,112px);line-height:1;font-style:italic;-webkit-text-stroke:3px #1a0020;paint-order:stroke fill;
   background:linear-gradient(#fff 5%,#ffe14d 40%,#ff2d95 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 24px #ff2d95) drop-shadow(0 8px 0 #7a0040);animation:logo 1.2s ease-in-out infinite alternate}
 @keyframes logo{to{transform:scale(1.06) rotate(-1.5deg)}}
-#sub{font-size:clamp(14px,2vw,28px);letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 14px var(--cyan);margin:6px 0 28px}
-#courses{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
-.course{cursor:pointer;width:clamp(150px,20vw,260px);padding:14px 10px;border-radius:18px;border:4px solid #fff5;background:#000a;transition:.12s}
-.course b{display:block;font-size:clamp(40px,5vw,72px);line-height:1}
-.course span{font-size:clamp(12px,1.3vw,18px);color:#ffd0ec}
-.course em{display:block;font-style:normal;font-size:12px;color:var(--gold);margin-top:4px}
-.course.sel{border-color:var(--yellow);box-shadow:0 0 30px var(--yellow),inset 0 0 20px #ff2d9588;transform:scale(1.12);background:linear-gradient(#400030cc,#000c)}
-#start{margin-top:34px;font-size:clamp(20px,2.6vw,38px);padding:10px 44px;border-radius:50px;background:linear-gradient(#ff2d95,#ff7a2d);
+#sub{font-size:clamp(12px,1.6vw,22px);letter-spacing:.3em;color:var(--cyan);text-shadow:0 0 14px var(--cyan);margin:2px 0 8px}
+#title{overflow-y:auto;justify-content:flex-start;padding:8px 0}
+#title>:first-child{margin-top:auto}
+#title>:last-child{margin-bottom:auto}
+#panel{width:min(1060px,94vw);background:#14061ccc;border:2px solid #ffffff2a;border-radius:20px;padding:4px 18px 10px;box-shadow:0 0 50px #000c}
+.sec{margin:6px 0 4px}
+.sec h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:clamp(15px,1.7vw,21px);color:#fff;text-align:left}
+.sec h3 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);display:inline-grid;place-items:center;font-size:16px;box-shadow:0 0 12px var(--pink)}
+.keys{margin-left:auto;display:flex;gap:4px}
+kbd{font:inherit;font-size:12px;min-width:1.7em;text-align:center;border:1px solid #fff7;border-bottom-width:3px;border-radius:6px;padding:1px 6px;color:#ffe3f3;background:#00000066}
+#modes,#courses,#sharis{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.course{cursor:pointer;flex:1 1 150px;max-width:340px;padding:10px 12px 12px;border-radius:14px;border:3px solid #ffffff55;border-left:9px solid var(--ac,#ffffff55);background:#271032;text-align:left;position:relative;transition:.12s}
+[data-m=dopa]{--ac:#ff2d95}[data-m=jou]{--ac:#ffd24a}[data-m=mix]{--ac:#2df3ff}
+.course b{display:block;font-size:clamp(24px,2.8vw,40px);line-height:1.1;color:#fff}
+.course span{display:block;font-size:clamp(12px,1.25vw,16px);color:#ffe3f3;margin-top:3px;line-height:1.35}
+.course em{display:inline-block;font-style:normal;font-size:12px;font-weight:800;color:#1a0020;background:var(--gold);border-radius:10px;padding:1px 9px;margin-top:7px}
+.course:hover{border-color:#fff;background:#33153f}
+.course.sel{border-color:var(--yellow);background:linear-gradient(#601650,#2a0a34);box-shadow:0 0 0 3px #ffe14d44,0 0 28px #ffe14d99;transform:translateY(-2px)}
+.course.sel::after{content:'✔ えらんでる';position:absolute;top:-11px;right:10px;background:var(--yellow);color:#1a0020;font-size:12px;font-weight:900;border-radius:10px;padding:1px 9px}
+#courses .course{max-width:260px}
+.chip{cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 9px;border-radius:30px;border:3px solid #ffffff55;background:#271032;font-size:clamp(14px,1.5vw,19px);font-weight:700;transition:.12s}
+.chip i{width:34px;height:34px;border-radius:50%;display:inline-block;border:2px solid #fff7;flex:none}
+.chip:hover{border-color:#fff;background:#33153f}
+.chip.sel{border-color:var(--yellow);background:linear-gradient(#601650,#2a0a34);box-shadow:0 0 0 3px #ffe14d44,0 0 22px #ffe14d99}
+#sumline{margin-top:8px;font-size:clamp(14px,1.7vw,22px);color:#ffe3f3}
+#sumline b{color:var(--yellow)}
+#howto{margin-top:8px;font-size:clamp(12px,1.3vw,16px);color:#fffc;max-width:min(900px,92vw)}
+#howto summary{cursor:pointer;color:var(--cyan);font-weight:700}
+#howto p{margin:6px 0;line-height:1.7}
+#start small{display:block;font-size:.42em;letter-spacing:.2em;opacity:.9}
+#start{margin-top:6px;font-size:clamp(20px,2.6vw,38px);padding:10px 44px;border-radius:50px;background:linear-gradient(#ff2d95,#ff7a2d);
   box-shadow:0 0 28px #ff2d95,0 6px 0 #7a0040;cursor:pointer;animation:bump2 .7s ease-in-out infinite alternate}
 @keyframes bump2{to{transform:scale(1.08)}}
-#help{margin-top:22px;font-size:clamp(12px,1.3vw,18px);color:#fffa;line-height:1.7}
 #hiline{margin-top:8px;color:var(--gold);font-size:clamp(14px,1.6vw,22px)}
+#rmode{font-size:clamp(11px,1.3vw,16px);color:var(--cyan);letter-spacing:.15em;margin-bottom:4px}
 #nextrank{font-size:clamp(14px,1.8vw,24px);color:var(--cyan);margin:2px 0 6px}
 #ladder{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(92vw,920px);margin:6px 0}
 #ladder span{font-size:clamp(11px,1.25vw,16px);padding:3px 10px;border-radius:20px;border:2px solid #fff3;color:#fff7}
@@ -133,14 +157,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stats i{display:block;font-style:normal;font-size:.6em;color:var(--cyan);letter-spacing:.2em}
 /* 大将 */
 #chef{position:absolute;right:2vw;bottom:176px;width:clamp(110px,13vw,190px);pointer-events:none}
-#chefsvg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 14px #0009);animation:cbob 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
+#chef .csvg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 14px #0009);animation:cbob 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes cbob{to{transform:translateY(-6px) rotate(1.2deg)}}
-#chefsvg.jump{animation:cjump .45s ease-out}
+#chef .csvg.jump{animation:cjump .45s ease-out}
 @keyframes cjump{0%{transform:none}30%{transform:translateY(-34px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.06,.92)}100%{transform:none}}
 #chef .f{display:none}
 #chef.m-n .f-n,#chef.m-h .f-h,#chef.m-s .f-s,#chef.m-c .f-c{display:inline}
-#chef.m-c #chefsvg{animation:jit .12s linear infinite}
-#chef.m-s #chefsvg{animation:cshout .12s linear infinite}
+#chef.m-c .csvg{animation:jit .12s linear infinite}
+#chef.m-s .csvg{animation:cshout .12s linear infinite}
+#chef .okami{display:none}
+#chef.jou .okami{display:block}
+#chef.jou .taisho{display:none}
 @keyframes cshout{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
 #bubble{position:absolute;right:92%;top:-4%;max-width:13em;width:max-content;background:#fff;color:#1a0020;border:4px solid #1a0020;border-radius:18px;
   padding:6px 14px;font-size:clamp(14px,1.6vw,22px);line-height:1.25;opacity:0;box-shadow:0 5px 0 #0007}
@@ -148,7 +175,105 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #bubble.show{animation:bub 1.5s ease-out}
 @keyframes bub{0%{opacity:0;transform:scale(.3)}10%{opacity:1;transform:scale(1.1)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 @media (max-width:760px){#chef{display:none}}
-#mute{position:absolute;right:14px;bottom:10px;font-size:14px;opacity:.7;pointer-events:auto;cursor:pointer}
+#mute{position:absolute;right:12px;bottom:10px;font-size:14px;padding:6px 14px;background:#000b;border:2px solid #fff5;border-radius:20px;pointer-events:auto;cursor:pointer;z-index:40;font-weight:700}
+#mute:hover{border-color:var(--yellow)}
+#volpanel{position:absolute;right:12px;bottom:52px;width:min(300px,86vw);background:#14061cf2;border:2px solid #ffffff44;border-radius:16px;padding:10px 14px 12px;z-index:41;pointer-events:auto;box-shadow:0 0 30px #000b;text-align:left}
+#volpanel .vtitle{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px;color:var(--yellow)}
+#volx{cursor:pointer;padding:0 6px}
+#volpanel label{display:grid;grid-template-columns:5.2em 1fr 2.6em;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+#volpanel label em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--cyan)}
+#volpanel input[type=range]{width:100%;accent-color:var(--pink);height:22px}
+#vmute{font:inherit;font-size:13px;color:#fff;background:#3a1040;border:2px solid #fff4;border-radius:10px;padding:5px 10px;cursor:pointer;margin-top:4px;width:100%}
+#vmute:hover{border-color:var(--yellow)}
+[data-m=norm]{--ac:#b6ff3b}
+/* 解放前 */
+.course.lock,.chip.lock{cursor:not-allowed;opacity:.55;border-style:dashed;background:#1a0a22}
+.course.lock b{color:#fff8}
+.course.lock:hover,.chip.lock:hover{background:#1a0a22;border-color:#ffffff55}
+.course .lk{display:block;font-size:12px;color:var(--cyan);margin-top:6px;font-weight:700}
+.chip.lock i{filter:grayscale(1) brightness(.5)}
+.chip .lk{font-size:11px;color:var(--cyan);margin-left:4px}
+#progline{margin-top:6px;font-size:clamp(12px,1.4vw,17px);color:#ffe3f3}
+#progline b{color:var(--yellow)}
+#menu{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.mbtn{font:inherit;font-size:clamp(14px,1.6vw,20px);color:#fff;background:#271032;border:3px solid #ffffff55;border-radius:30px;padding:6px 20px;cursor:pointer}
+.mbtn:hover{border-color:var(--yellow);background:#33153f}
+.mbtn kbd{margin-left:6px}
+#locknote{min-height:1.4em;margin-top:4px;font-size:clamp(12px,1.4vw,17px);color:var(--cyan)}
+/* 図鑑・引き継ぎ */
+.ov{z-index:30;background:#0c0414f2;justify-content:flex-start;overflow-y:auto;padding:18px 0 30px}
+.ov h2{margin:4px 0 4px;font-size:clamp(28px,4vw,52px);font-style:italic;color:var(--yellow);text-shadow:0 0 20px var(--pink),0 4px 0 #7a0040}
+.ovclose{position:fixed;top:12px;right:16px;z-index:31}
+#zstats{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:clamp(13px,1.5vw,18px);color:#ffe3f3;margin:4px 0 10px}
+#zstats b{color:var(--yellow);font-variant-numeric:tabular-nums}
+#ztabs{display:flex;gap:10px;margin-bottom:10px}
+#ztabs .mbtn.sel{border-color:var(--yellow);background:linear-gradient(#601650,#2a0a34)}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;width:min(1100px,94vw)}
+.zc{position:relative;background:#22102c;border:2px solid #ffffff33;border-radius:14px;padding:8px 6px 8px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.zc:hover{border-color:var(--yellow)}
+.zc img{width:112px;height:66px;object-fit:contain}
+.zc .zn{font-size:13px;line-height:1.2}
+.zc .zno{position:absolute;top:4px;left:8px;font-size:11px;color:#fff8}
+.zc.got{border-color:var(--gold);box-shadow:0 0 12px #ffc83d55}
+.zc.open img{filter:brightness(0) drop-shadow(0 0 1px #fff8)}
+.zc.open .zn{color:#fff9}
+.zc.lock{cursor:default;background:#150a1b;border-style:dashed}
+.zc.lock .zq{font-size:34px;color:#fff3;margin-bottom:auto;margin-top:auto}
+.zc .zcond{font-size:11px;color:var(--cyan);line-height:1.3}
+.zc .zbar{width:90%;height:5px;border-radius:4px;background:#fff2;overflow:hidden}
+.zc .zbar i{display:block;height:100%;background:var(--cyan)}
+.zc .znew{position:absolute;top:-8px;right:-6px;background:var(--pink);color:#fff;font-size:11px;border-radius:10px;padding:1px 7px}
+#zdetail{position:fixed;inset:0;z-index:32;display:flex;align-items:center;justify-content:center;background:#000b;pointer-events:auto}
+#zdetail .zd{width:min(560px,92vw);background:#1d0a27;border:3px solid var(--gold);border-radius:20px;padding:18px 24px 20px;text-align:center;box-shadow:0 0 40px #ff2d9566}
+#zdetail img{width:min(280px,70vw);height:160px;object-fit:contain;filter:drop-shadow(0 0 16px #ffe14d)}
+#zdetail h4{margin:6px 0 2px;font-size:clamp(24px,3vw,36px);color:var(--yellow)}
+#zdetail .zk{font-size:12px;color:var(--cyan);letter-spacing:.2em;margin-top:10px}
+#zdetail p{font-size:clamp(14px,1.7vw,19px);line-height:1.7;text-align:left;margin:6px 0 12px;font-weight:700}
+#xbox{width:min(720px,92vw);text-align:left;font-size:clamp(13px,1.5vw,17px);line-height:1.7}
+#xbox h3{color:var(--yellow);margin:16px 0 4px;font-size:clamp(16px,1.9vw,22px)}
+#xbox textarea{width:100%;height:84px;font:13px/1.4 ui-monospace,Menlo,monospace;color:#fff;background:#00000088;border:2px solid #ffffff44;border-radius:10px;padding:8px;resize:vertical;word-break:break-all}
+#xbox .row{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+#xmsg{min-height:1.5em;color:var(--cyan)}
+/* ランキング */
+.rktabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.rktabs .mbtn{padding:4px 16px}
+.rktabs .mbtn.sel{border-color:var(--yellow);background:linear-gradient(#601650,#2a0a34);box-shadow:0 0 14px #ffe14d77}
+#rktitle{font-size:clamp(18px,2.2vw,28px);color:var(--yellow);margin:4px 0 6px}
+#rktable{width:min(820px,94vw);border-collapse:collapse;font-size:clamp(13px,1.6vw,19px);font-variant-numeric:tabular-nums}
+#rktable th{font-size:12px;color:var(--cyan);font-weight:700;padding:4px 6px;border-bottom:2px solid #ffffff33}
+#rktable td{padding:5px 6px;border-bottom:1px solid #ffffff1a;white-space:nowrap}
+#rktable td.nm{text-align:left;max-width:12em;overflow:hidden;text-overflow:ellipsis}
+#rktable td.sc{text-align:right;color:var(--yellow)}
+#rktable td.empty{color:#fff9;padding:24px;white-space:normal}
+#rktable tr.top1 td:first-child{color:#ffd700}#rktable tr.top2 td:first-child{color:#d8e4f0}#rktable tr.top3 td:first-child{color:#e0a060}
+#rktable tr.me td{background:#ff2d9555;animation:blink .6s steps(2) 4}
+#rknote{font-size:12px;color:#fff9;margin-top:10px;font-weight:700}
+#rkentry{margin:6px 0 2px;padding:8px 14px;border:3px solid var(--yellow);border-radius:16px;background:#2a0a34ee;box-shadow:0 0 24px #ffe14d77;pointer-events:auto}
+#rkhead{font-size:clamp(14px,1.7vw,20px);color:var(--yellow)}
+#rkentry .row{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px;flex-wrap:wrap}
+#rkname{font:inherit;font-size:clamp(16px,2vw,24px);width:12em;padding:4px 12px;border-radius:12px;border:3px solid #fff;background:#000a;color:#fff;user-select:text;-webkit-user-select:text}
+#rkentry .go{background:linear-gradient(#ff2d95,#ff7a2d);border-color:#ffe14d}
+#rkmsg{min-height:1.2em;font-size:13px;color:var(--cyan)}
+/* 結果画面の解放 */
+#result{overflow-y:auto;justify-content:flex-start;padding:10px 0 84px}
+#result>:first-child{margin-top:auto}
+#result>#stats{margin-bottom:auto}
+#newhi:empty{display:none}
+@media (max-height:760px){#ladder{display:none}#rank{font-size:clamp(36px,6vw,76px)}#rscore{font-size:clamp(36px,5.5vw,70px)}#rcm{margin:2px 0 6px}#stats{margin-top:6px;gap:4px 28px}#unlocks{max-height:20vh}}
+#unlocks{width:min(900px,94vw);margin:8px 0 4px;max-height:24vh;overflow-y:auto;font-size:clamp(12px,1.4vw,16px)}
+#unlocks .urow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;margin:3px 0}
+#unlocks .uh{font-weight:900;margin-right:4px}
+#unlocks .chip2{padding:1px 10px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff33;font-weight:700}
+#unlocks .big .chip2{background:var(--pink);border-color:var(--yellow);font-size:1.15em;box-shadow:0 0 12px var(--pink)}
+#unlocks .ng .uh{color:#b6ff3b}#unlocks .nn .uh{color:var(--cyan)}#unlocks .big .uh{color:var(--yellow)}
+#rbtns{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:10px 12px 14px;
+  background:linear-gradient(#0000,#000c 40%);pointer-events:auto}
+#rbtns .mbtn{font-size:clamp(15px,1.8vw,22px);padding:8px 24px}
+#rbtns .go{background:linear-gradient(#ff2d95,#ff7a2d);border-color:#ffe14d;box-shadow:0 0 18px #ff2d95}
+/* 図鑑登録のお知らせ（プレイ中） */
+#toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#1d0a27ee;border:2px solid var(--gold);border-radius:30px;padding:6px 20px;font-size:clamp(14px,1.7vw,20px);opacity:0;white-space:nowrap;z-index:20}
+#toast.show{animation:tst 2.2s ease-out}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,20px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -176,7 +301,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     </div>
     <div class="layer" id="popup"></div>
     <div id="chef" class="m-n"><div id="bubble"></div>
-      <svg id="chefsvg" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+      <svg id="chefsvg" class="csvg taisho" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
         <path d="M26 262 L40 172 Q110 142 180 172 L194 262 Z" fill="#f6f6f2" stroke="#1a0020" stroke-width="5" stroke-linejoin="round"/>
         <path d="M88 152 L110 210 L132 152" fill="none" stroke="#1a0020" stroke-width="5" stroke-linejoin="round"/>
         <path d="M30 236 H190" stroke="#1c2a6b" stroke-width="18"/>
@@ -198,6 +323,28 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
           <path d="M88 126 q-8 16 0 26 q8 -10 0 -26 M132 126 q-8 16 0 26 q8 -10 0 -26" fill="#5ad1ff" stroke="#1a0020" stroke-width="2"/>
           <path d="M94 150 q16 -14 32 0" fill="none" stroke="#1a0020" stroke-width="5" stroke-linecap="round"/></g>
       </svg>
+      <svg id="okamisvg" class="csvg okami" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 262 L38 178 Q110 148 182 178 L202 262 Z" fill="#c2306a" stroke="#1a0020" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M60 262 Q70 214 96 176 M160 262 Q150 214 124 176" fill="none" stroke="#ff9ec0" stroke-width="4" opacity=".6"/>
+        <circle cx="52" cy="226" r="9" fill="#ffd1e0" opacity=".85"/><circle cx="170" cy="214" r="8" fill="#ffd1e0" opacity=".85"/><circle cx="132" cy="246" r="7" fill="#ffd1e0" opacity=".85"/>
+        <path d="M86 156 L110 216 L134 156 Z" fill="#fff" stroke="#1a0020" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M94 160 L110 206 L126 160" fill="none" stroke="#e8c4d4" stroke-width="3"/>
+        <rect x="24" y="226" width="172" height="26" fill="#f2b705" stroke="#1a0020" stroke-width="4"/>
+        <path d="M110 226 L84 214 L84 238 Z M110 226 L136 214 L136 238 Z" fill="#e0561b" stroke="#1a0020" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="95" y="132" width="30" height="28" fill="#f1cfb7" stroke="#1a0020" stroke-width="4"/>
+        <ellipse cx="110" cy="100" rx="50" ry="54" fill="#f9e0cf" stroke="#1a0020" stroke-width="5"/>
+        <path d="M56 100 Q50 38 110 34 Q170 38 164 100 Q158 70 138 62 Q110 74 84 62 Q62 70 56 100 Z" fill="#241a26" stroke="#1a0020" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="110" cy="26" r="21" fill="#241a26" stroke="#1a0020" stroke-width="5"/>
+        <path d="M94 24 q16 -10 32 0" fill="none" stroke="#5b4a63" stroke-width="3" stroke-linecap="round"/>
+        <path d="M128 18 L176 4" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/><circle cx="178" cy="4" r="8" fill="#ff5a8a" stroke="#1a0020" stroke-width="3"/>
+        <g transform="translate(150 50)"><circle r="10" fill="#ff7aa8" stroke="#1a0020" stroke-width="3"/><circle r="4" fill="#ffe14d"/></g>
+        <path d="M76 96 q14 -9 28 0 M116 96 q14 -9 28 0" fill="none" stroke="#3a2a30" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="76" cy="126" r="9" fill="#ff9aa8" opacity=".55"/><circle cx="144" cy="126" r="9" fill="#ff9aa8" opacity=".55"/>
+        <g class="f f-n"><ellipse cx="90" cy="112" rx="5" ry="7" fill="#1a0020"/><ellipse cx="130" cy="112" rx="5" ry="7" fill="#1a0020"/><path d="M99 138 q11 8 22 0" fill="none" stroke="#b02a4a" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="f f-h"><path d="M80 116 q10 -14 20 0 M120 116 q10 -14 20 0" fill="none" stroke="#1a0020" stroke-width="5" stroke-linecap="round"/><path d="M93 132 q17 26 34 0 z" fill="#b02a4a" stroke="#1a0020" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="f f-s"><path d="M78 106 l24 8 M142 106 l-24 8" stroke="#1a0020" stroke-width="5" stroke-linecap="round"/><ellipse cx="110" cy="142" rx="15" ry="13" fill="#b02a4a" stroke="#1a0020" stroke-width="3"/></g>
+        <g class="f f-c"><path d="M80 114 q10 9 20 0 M120 114 q10 9 20 0" fill="none" stroke="#1a0020" stroke-width="5" stroke-linecap="round"/><path d="M86 124 q-7 14 0 22 q7 -9 0 -22 M134 124 q-7 14 0 22 q7 -9 0 -22" fill="#5ad1ff" stroke="#1a0020" stroke-width="2"/><path d="M98 142 q12 -11 24 0" fill="none" stroke="#b02a4a" stroke-width="4" stroke-linecap="round"/></g>
+      </svg>
     </div>
   </div>
 
@@ -207,27 +354,100 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   <div class="layer screen" id="title">
     <div id="logo">ドパ寿司打</div>
     <div id="sub">脳汁ドバドバ ・ 回転ヤバヤバ ・ 打て打て打て</div>
-    <div id="courses">
-      <div class="course" data-c="0"><b>梅</b><span>みじかい寿司ネタ</span><em>やさしい</em></div>
-      <div class="course sel" data-c="1"><b>竹</b><span>ネタ＋かけ声</span><em>ふつう</em></div>
-      <div class="course" data-c="2"><b>松</b><span>長文 大将のムチャ振り</span><em>地獄</em></div>
+    <div id="panel">
+      <section class="sec"><h3><i>1</i>モードをえらぶ<span class="keys"><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd></span></h3>
+        <div id="modes">
+          <div class="course sel" data-m="norm"><b>ノーマル</b><span>大将が握る、まっとうな回転寿司</span><em>まずはここから</em></div>
+          <div class="course" data-m="jou"><b>ごきげんよう</b><span>ざます口調で嗜む寿司懐石（指は荒ぶる）</span><em>上品ぶりたい人用</em></div>
+          <div class="course" data-m="dopa"><b>ドパ全開</b><span>ハンバーグ寿司とポテトの無法地帯</span><em>ドパガキ専用</em></div>
+          <div class="course" data-m="mix"><b>ごちゃ混ぜ</b><span>上品も下品も全部のせ</span><em>胃袋が無法地帯</em></div>
+        </div></section>
+      <section class="sec"><h3><i>2</i>むずかしさをえらぶ<span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span></h3>
+        <div id="courses">
+          <div class="course" data-c="0"><b>梅</b><span>みじかい言葉・ゆっくり</span><em>やさしい</em></div>
+          <div class="course sel" data-c="1"><b>竹</b><span>ふつうの長さ・だんだん速く・ミスで−0.2秒</span><em>ふつう</em></div>
+          <div class="course" data-c="2"><b>松</b><span>長文・どんどん加速・ミスで−0.5秒・流すとコンボ切れ</span><em>地獄</em></div>
+        </div></section>
+      <section class="sec"><h3><i>3</i>ネタの下のシャリをえらぶ<span class="keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd></span></h3>
+        <div id="sharis">
+          <div class="chip sel" data-s="su"><i style="background:radial-gradient(circle at 35% 30%,#fff,#e8e4da 60%,#c9c4b8)"></i>酢飯</div>
+          <div class="chip" data-s="tapi"><i style="background:radial-gradient(circle at 30% 30%,#8a6a58 0 18%,transparent 20%) 0 0/9px 9px,#1b1210"></i>酢タピオカ</div>
+          <div class="chip" data-s="tanishi"><i style="background:radial-gradient(circle at 35% 30%,#ffd0e4 0 12%,#ff5fa0 14% 60%,transparent 62%) 0 0/8px 8px,#c2185b"></i>ジャンボタニシの卵</div>
+          <div class="chip" data-s="ketchup"><i style="background:radial-gradient(circle at 35% 30%,#ffb38a,#ff5a2a 60%,#c2301a)"></i>ケチャップライス</div>
+          <div class="chip" data-s="chahan"><i style="background:radial-gradient(circle at 30% 30%,#ffe9a8 0 12%,transparent 14%) 0 0/8px 8px,#c98a3c"></i>チャーハン</div>
+        </div></section>
     </div>
-    <div id="start">▶ Enter / Space で スタート！</div>
-    <div id="help">1・2・3 でコース選択　／　寿司が左へ流れきる前に打ち切れ！流れたらその言葉は失敗（コンボは続く）／打ち間違えるとコンボが切れる<br>10コンボごとに倍率UP、30コンボで <b style="color:#ffe14d">大トロFEVER</b>　／　M でミュート　Esc でタイトルへ<br>キーが反応しないときは、画面を一度クリックしてください</div>
+    <div id="locknote"></div>
+    <div id="sumline"></div>
+    <div id="start">▶ スタート！<small>Enter / Space</small></div>
+    <div id="progline"></div>
+    <div id="menu"><button class="mbtn" id="bZukan" type="button">📖 お寿司図鑑<kbd>Z</kbd></button><button class="mbtn" id="bRank" type="button">🏆 ランキング<kbd>L</kbd></button><button class="mbtn" id="bXfer" type="button">💾 記録の引き継ぎ<kbd>X</kbd></button></div>
+    <details id="howto"><summary>あそびかた・操作</summary>
+      <p>寿司が左へ流れきる前に、お題をローマ字で打ち切ります。打ち間違えるとコンボが切れます。梅→竹→松の順にレーンが速くなり、竹と松はミスで残り時間が減ります。松は流すとコンボも切れ、ミスありで打ち切った言葉にはボーナスが付きません。</p>
+      <p>寿司神になれるのは、とびきり速くて正確率98%以上の人だけです。</p>
+      <p>10コンボごとに倍率UP、30コンボで <b style="color:#ffe14d">大トロFEVER</b>（得点2倍）。右下の「音量」で、BGM と効果音を調整できます。</p>
+      <p>打ち切ったネタは <b style="color:#ffe14d">お寿司図鑑</b> に載ります。打った数・瞬間の速さ・スコア・コンボで、新しいネタ・モード・シャリが解放されます。</p>
+      <p>記録はこのブラウザに保存されます。別の端末やブラウザに移すときは「記録の引き継ぎ」のコードを使ってください。</p>
+      <p>M でミュート　／　Esc でタイトルに戻る　／　キーが反応しないときは、画面を一度クリックしてください。</p>
+    </details>
     <div id="hiline"></div>
   </div>
 
   <div class="layer screen hidden" id="result">
     <div id="rcm"></div>
+    <div id="rmode"></div>
     <div id="rank"></div>
     <div id="nextrank"></div>
     <div id="ladder"></div>
     <div id="rscore">0</div>
     <div id="newhi"></div>
+    <div id="rkentry" class="hidden"><div id="rkhead"></div>
+      <div class="row"><input id="rkname" type="text" maxlength="10" placeholder="名前（10文字まで）" autocomplete="off" spellcheck="false"><button class="mbtn go" type="button" id="rkok">登録<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rkskip">登録しない</button></div>
+      <div id="rkmsg"></div></div>
+    <div id="unlocks"></div>
     <div id="stats"></div>
-    <div id="start" style="animation:none;font-size:clamp(16px,2vw,28px)">Enter でもう一回！ ／ Esc でタイトル</div>
+    <div id="rbtns"><button class="mbtn go" type="button" id="rAgain">▶ もう一回<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rTitle">🏠 タイトルへ<kbd>Esc</kbd></button><button class="mbtn" type="button" id="rZukan">📖 図鑑<kbd>Z</kbd></button><button class="mbtn" type="button" id="rRank">🏆 ランキング<kbd>L</kbd></button></div>
   </div>
-  <div id="mute">🔊 M</div>
+  <div class="layer screen ov hidden" id="zukan">
+    <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
+    <h2>お寿司図鑑</h2>
+    <div id="zstats"></div>
+    <div id="ztabs"><button class="mbtn sel" type="button" data-zt="s">お寿司・一品</button><button class="mbtn" type="button" data-zt="d">ドパ</button></div>
+    <div id="zgrid"></div>
+  </div>
+  <div id="zdetail" class="hidden"><div class="zd"><img id="zdimg" alt=""><h4 id="zdname"></h4><div class="zk">ドパ豆知識</div><p id="zdtext"></p><button class="mbtn" type="button" id="zdclose">閉じる</button></div></div>
+  <div class="layer screen ov hidden" id="ranking">
+    <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
+    <h2>ランキング</h2>
+    <div class="rktabs"><button class="mbtn" type="button" data-rm="norm">ノーマル</button><button class="mbtn" type="button" data-rm="jou">ごきげんよう</button><button class="mbtn" type="button" data-rm="dopa">ドパ全開</button><button class="mbtn" type="button" data-rm="mix">ごちゃ混ぜ</button></div>
+    <div class="rktabs"><button class="mbtn" type="button" data-rc="0">梅</button><button class="mbtn" type="button" data-rc="1">竹</button><button class="mbtn" type="button" data-rc="2">松</button></div>
+    <div id="rktitle"></div>
+    <table id="rktable"></table>
+    <p id="rknote">各モード・コースのトップ20です。記録はこの端末（ブラウザ）に保存され、「記録の引き継ぎ」のコードにも入ります。</p>
+  </div>
+  <div class="layer screen ov hidden" id="xfer">
+    <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
+    <h2>記録の引き継ぎ</h2>
+    <div id="xbox">
+      <p>記録（図鑑・解放・ハイスコア）は、このブラウザの中だけに保存されています。サーバーには送っていません。</p>
+      <h3>① 持ち出す：このコードをコピーして、メモなどに保存</h3>
+      <textarea id="xout" readonly></textarea>
+      <div class="row"><button class="mbtn" type="button" id="xcopy">コピーする</button></div>
+      <h3>② 読み込む：別の端末で、保存したコードを貼りつける</h3>
+      <textarea id="xin" placeholder="DOPA1- から始まるコードを貼りつけてください"></textarea>
+      <div class="row"><button class="mbtn" type="button" id="xload">読み込む</button><span id="xmsg"></span></div>
+      <p style="color:#fff9">読み込むと、この端末の記録はコードの記録に置き換わります。</p>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div id="mute" title="音量の調整（M でミュート）">🔊 音量</div>
+  <div id="volpanel" class="hidden">
+    <div class="vtitle"><span>音量</span><span id="volx" title="閉じる">✕</span></div>
+    <label><span>全体</span><input type="range" id="v_master" min="0" max="100"><em id="vn_master"></em></label>
+    <label><span>BGM</span><input type="range" id="v_bgm" min="0" max="100"><em id="vn_bgm"></em></label>
+    <label><span>効果音</span><input type="range" id="v_se" min="0" max="100"><em id="vn_se"></em></label>
+    <button id="vmute" type="button">ミュートにする（M）</button>
+  </div>
 </div>
 
 <script>
@@ -239,7 +459,8 @@ const IM = {};
 const SINGLES = [], DOUBLES = [], NEWS = []; // NEWS = 追加素材(n_)
 // GIFの白背景を透過に変換（白に近いほど透明）。変換後は canvas を画像として使う
 for (const k in SUSHI_DATA) {
-  const isNew = k.startsWith('n_');
+  if (k.startsWith('v_')) continue;                 // シャリ違いの画像はレーン専用（飾りには使わない）
+  const isNew = /^[np]_/.test(k);
   (isNew ? NEWS : k[0] === 's' ? SINGLES : DOUBLES).push(k);
   const raw = new Image(), cvs = document.createElement('canvas');
   cvs.naturalWidth = 0; cvs.complete = false; IM[k] = cvs;
@@ -266,11 +487,17 @@ for (const k in SUSHI_DATA) {
   raw.src = SUSHI_DATA[k];
 }
 const ALL = SINGLES.concat(NEWS); // 画面の飾り・ランダム用（全種）
+let DECOR = ALL;                  // 今のモードに合う飾り用の画像（解放済みだけ。startGame で切り替える）
+const VARIANTS = {};              // シャリ違いの画像: VARIANTS[シャリ] = ['v_tapi_n_hotate', ...]
+for (const k in SUSHI_DATA) { const m = k.match(/^v_([a-z]+)_(.+)$/); if (m) (VARIANTS[m[1]] = VARIANTS[m[1]] || []).push(k); }
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ===================== お題 ===================== */
 __WORDS__
+
+/* ===================== お寿司図鑑 ===================== */
+__ZUKAN__
 
 /* ===================== ローマ字マッチャー ===================== */
 const BASE = {};
@@ -290,6 +517,8 @@ function comboAlts(base, small) {
   }
   return [...new Set(out)];
 }
+const SMALL_COMBO = { 'ふぁ': ['fa'], 'ふぃ': ['fi'], 'ふぇ': ['fe'], 'ふぉ': ['fo'], 'てぃ': ['thi'], 'でぃ': ['dhi'], 'とぅ': ['twu'], 'どぅ': ['dwu'],
+  'ちぇ': ['che', 'tye'], 'しぇ': ['she', 'sye'], 'じぇ': ['je', 'zye'], 'うぃ': ['wi'], 'うぇ': ['we'], 'うぉ': ['who'], 'いぇ': ['ye'] };
 function buildTokens(kana) {
   const t = [], ch = [...kana];
   for (let i = 0; i < ch.length; i++) {
@@ -297,6 +526,7 @@ function buildTokens(kana) {
     if (c === 'っ') { t.push({ type: 'sok', len: 1 }); continue; }
     if (c === 'ん') { t.push({ type: 'n', len: 1 }); continue; }
     if (c === 'ー') { t.push({ alts: ['-'], len: 1 }); continue; }
+    if (SMALL_COMBO[c + (ch[i + 1] || '')]) { t.push({ alts: SMALL_COMBO[c + ch[i + 1]].slice(), len: 2 }); i++; continue; }
     if ('ゃゅょ'.includes(ch[i + 1] || '_')) { t.push({ alts: comboAlts(c, ch[i + 1]), len: 2 }); i++; continue; }
     t.push({ alts: BASE[c].slice(), len: 1 });
   }
@@ -348,16 +578,26 @@ class Matcher {
 
 /* ===================== 音 ===================== */
 let AC = null, MG = null, muted = false, NB = null;
+let BGMBUS = null, SFXBUS = null, DEST = null;   // DEST: いま鳴らす音の出力先（BGM の処理中だけ BGMBUS にする）
+const VOL = { master: 1, bgm: 1, se: 1 };            // 0〜1。スライダーで変える（保存される）
+try { Object.assign(VOL, JSON.parse(localStorage.getItem('dopasushi.vol') || '{}')); } catch (e) {}
+function applyVol() {
+  if (!AC) return;
+  MG.gain.value = muted ? 0 : .6 * VOL.master; BGMBUS.gain.value = VOL.bgm; SFXBUS.gain.value = VOL.se;
+}
+function saveVol() { try { localStorage.setItem('dopasushi.vol', JSON.stringify(VOL)); } catch (e) {} }
 function audioInit() {
   if (AC) { if (AC.state !== 'running') { try { AC.resume(); } catch (e) {} } return; }
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     AC.onstatechange = () => { if (AC.state !== 'running') { try { AC.resume(); } catch (e) {} } };
     const comp = AC.createDynamicsCompressor();
-    MG = AC.createGain(); MG.gain.value = muted ? 0 : .6;
+    MG = AC.createGain();
     const low = AC.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 150; low.gain.value = 10;    // 重低音を持ち上げる
     const high = AC.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 3200; high.gain.value = -2; // 高音域を抑える
     MG.connect(low); low.connect(high); high.connect(comp); comp.connect(AC.destination);
+    BGMBUS = AC.createGain(); SFXBUS = AC.createGain();
+    BGMBUS.connect(MG); SFXBUS.connect(MG); applyVol();
     NB = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
     const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   } catch (e) { AC = null; }
@@ -368,25 +608,31 @@ function tone(f, t, d, type = 'square', v = .1, f2 = null) {
   o.type = type; o.frequency.setValueAtTime(f, t);
   if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  o.connect(g); g.connect(MG); o.start(t); o.stop(t + d + .03);
+  o.connect(g); g.connect(DEST || SFXBUS); o.start(t); o.stop(t + d + .03);
 }
 function noise(t, d, v, hp = 4000) {
   if (!AC) return;
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
   s.buffer = NB; f.type = 'highpass'; f.frequency.value = hp;
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  s.connect(f); f.connect(g); g.connect(MG); s.start(t, Math.random() * .5); s.stop(t + d + .02);
+  s.connect(f); f.connect(g); g.connect(DEST || SFXBUS); s.start(t, Math.random() * .5); s.stop(t + d + .02);
 }
 const PENT = [0, 2, 4, 7, 9];
+function click(t, v = 1) { // 打鍵音：カチッ（高域の短いノイズ）＋ コツッ（低めの胴鳴り）。毎回ほんの少し音程をゆらす
+  if (!AC) return;
+  const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain();
+  src.buffer = NB; bp.type = 'bandpass'; bp.frequency.value = 3400 + Math.random() * 700; bp.Q.value = 1.1;
+  g.gain.setValueAtTime(.5 * v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03);
+  src.connect(bp); bp.connect(g); g.connect(DEST || SFXBUS); src.start(t, Math.random() * .4); src.stop(t + .04);
+  tone(260 + Math.random() * 30, t, .05, 'sine', .38 * v, 120);       // コツ
+  tone(1500 + Math.random() * 150, t, .012, 'square', .05 * v, 900);  // カチ
+}
 function sfxKey(combo, fever) {
   if (!AC) return; const t = AC.currentTime;
+  click(t, fever ? 1.15 : 1);
   const idx = combo % 15, semis = PENT[idx % 5] + 12 * Math.floor(idx / 5);
-  const f = 196 * Math.pow(2, semis / 12);
-  tone(f, t, .1, fever ? 'sawtooth' : 'square', .1);
-  tone(f / 2, t, .15, 'sine', .3);            // 1オクターブ下の丸い低音
-  tone(f * 2, t, .05, 'triangle', .03);
-  if (fever) tone(f * 4, t, .07, 'triangle', .05);                    // FEVER中は打鍵のたびにキラッ
-  else if (combo % 5 === 0) tone(f * 4, t, .06, 'sine', .04);         // 5コンボごとに小さなキラッ
+  tone(523 * Math.pow(2, semis / 12), t + .004, .09, 'sine', .035);   // 音階が上がっていく楽しさは、ごく控えめに残す
+  if (fever) tone(1046 * Math.pow(2, semis / 12), t, .06, 'triangle', .03);
 }
 function sfxMiss() { if (!AC) return; const t = AC.currentTime; tone(95, t, .38, 'sawtooth', .25, 34); tone(60, t, .4, 'sine', .5, 28); noise(t, .2, .18, 300); }
 function sfxWord(perfect) {
@@ -452,7 +698,7 @@ function riser(t, d) { // 次の頭に向けて上がっていくノイズ
   src.buffer = NB; src.loop = true; fl.type = 'bandpass'; fl.Q.value = 3;
   fl.frequency.setValueAtTime(300, t); fl.frequency.exponentialRampToValueAtTime(5000, t + d);
   g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.12, t + d); g.gain.linearRampToValueAtTime(0, t + d + .05);
-  src.connect(fl); fl.connect(g); g.connect(MG); src.start(t); src.stop(t + d + .1);
+  src.connect(fl); fl.connect(g); g.connect(DEST || SFXBUS); src.start(t); src.stop(t + d + .1);
 }
 function pulseAt(t, k) { if (!AC) return; setTimeout(() => { beat = k; }, Math.max(0, (t - AC.currentTime) * 1000)); }
 
@@ -460,6 +706,7 @@ function pulseAt(t, k) { if (!AC) return; setTimeout(() => { beat = k; }, Math.m
 function bgmTick() {
   if (!bgm.on || !AC) return;
   if (bgm.next < AC.currentTime - .3) bgm.next = AC.currentTime + .05; // 中断から復帰したときの追いつき防止
+  DEST = BGMBUS;
   while (bgm.next < AC.currentTime + .12) {
     const t = bgm.next, f = G.fever > 0, dur = 60 / bpmNow() / 4;
     const s = bgm.step % 16, bar = Math.floor(bgm.step / 16), sec = bar % 8;
@@ -492,15 +739,63 @@ function bgmTick() {
     if (fill && s === 15) bell(sc(6, 4), t, .12);                                    // フィルの終わりにチャイム
     bgm.next += dur; bgm.step++;
   }
+  DEST = null;
 }
 
 /* ===================== 状態 ===================== */
 const $ = s => document.querySelector(s);
-const G = { scene: 'title', course: 1, score: 0, combo: 0, maxCombo: 0, miss: 0, keys: 0, words: 0, perfect: 0, time: 60,
+const G = { scene: 'title', course: 1, mode: 'norm', shari: 'su', kt: [], peak: 0, newGot: [], score: 0, combo: 0, maxCombo: 0, miss: 0, keys: 0, words: 0, perfect: 0, time: 60,
   fever: 0, nextFever: 30, m: null, word: null, wordMiss: false, bag: [], cdT: 0, cdStep: -1, lastSec: 99, elapsed: 0, feverCount: 0, wordT: 0, wordDur: 5, dishX: 99999, flowed: 0 };
-const HI_KEY = c => 'dopasushi.hi.' + c;
-function getHi(c) { try { return +localStorage.getItem(HI_KEY(c)) || 0; } catch (e) { return 0; } }
-function setHi(c, v) { try { localStorage.setItem(HI_KEY(c), v); } catch (e) {} }
+/* ===================== 記録（このブラウザの localStorage に1つのまとまりで保存） ===================== */
+// st: plays=遊んだ回数 keys=累計打鍵 dk=ドパ全開・ごちゃ混ぜでの累計打鍵 words perfect fever score=1プレイ最高点 kps=最高瞬間速度 combo=最大コンボ
+const SAVE_KEY = 'dopasushi.save';
+const blankSave = () => ({ v: 1, st: { plays: 0, keys: 0, dk: 0, words: 0, perfect: 0, fever: 0, score: 0, kps: 0, combo: 0 }, hi: {}, got: {}, played: {}, seen: {}, rk: {}, nm: '' });
+let canStore = true;
+function loadSave() {
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { canStore = false; }
+  const b = blankSave();
+  if (!sv || typeof sv !== 'object') { // 初回：前の版のハイスコアがあれば引き継ぐ
+    sv = b;
+    try { for (const m of ['dopa', 'jou', 'mix']) for (const c of [0, 1, 2]) { const v = +localStorage.getItem('dopasushi.hi.' + m + '.' + c) || 0; if (v) { (sv.hi[m] = sv.hi[m] || {})[c] = v; sv.st.score = Math.max(sv.st.score, v); } } } catch (e) {}
+  }
+  sv.st = Object.assign(b.st, sv.st || {});
+  for (const k of ['hi', 'got', 'played', 'seen', 'rk']) if (!sv[k] || typeof sv[k] !== 'object') sv[k] = {};
+  if (typeof sv.nm !== 'string') sv.nm = '';
+  return sv;
+}
+let SV = loadSave();
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SV)); canStore = true; } catch (e) { canStore = false; } }
+function getHi(c, m = G.mode) { return (SV.hi[m] && SV.hi[m][c]) || 0; }
+function setHi(c, v, m = G.mode) { (SV.hi[m] = SV.hi[m] || {})[c] = v; }
+
+/* 解放条件 */
+const COND_LABEL = { keys: n => `累計 ${n.toLocaleString()} 打鍵`, dk: n => `ドパ全開・ごちゃ混ぜで累計 ${n.toLocaleString()} 打鍵`,
+  score: n => `1プレイで ${n.toLocaleString()} 点`, kps: n => `瞬間速度 毎秒 ${n} 打鍵`, combo: n => `${n} コンボ`, plays: n => `${n} 回あそぶ`,
+  perfect: n => `PERFECT 累計 ${n} 回`, fever: n => `大トロFEVER 累計 ${n} 回`, got: n => `図鑑に ${n} 種のせる`, both: () => 'ごきげんようとドパ全開を両方あそぶ',
+  mode: m => `「${MODES[m].name}」を解放する` };
+const gotCount = () => ZUKAN.filter(z => SV.got[z[0]]).length;
+function condNow(c) { // [今の値, 目標値]
+  if (!c) return [1, 1];
+  const [t, n] = c;
+  if (t === 'got') return [gotCount(), n];
+  if (t === 'both') return [(SV.played.jou ? 1 : 0) + (SV.played.dopa ? 1 : 0), 2];
+  if (t === 'mode') return [modeOpen(n) ? 1 : 0, 1];
+  return [SV.st[t] || 0, n];
+}
+const condOK = c => { const [a, b] = condNow(c); return a >= b; };
+const condText = c => c ? COND_LABEL[c[0]](c[1]) : '';
+function condProg(c) { const [a, b] = condNow(c); if (!c || ['both', 'mode'].includes(c[0])) return ''; return `（いま ${c[0] === 'kps' ? a.toFixed(1) : Math.floor(a).toLocaleString()}）`; }
+const MODE_COND = { norm: null, jou: ['keys', 1000], dopa: ['score', 12000], mix: ['both'] };
+const SHARI_COND = { su: null, tapi: ['combo', 50], ketchup: ['dk', 2000], chahan: ['kps', 6], tanishi: ['got', 40] };
+const modeOpen = m => condOK(MODE_COND[m]);
+const shariOpen = x => condOK(SHARI_COND[x]);
+const ZK = {}; ZUKAN.forEach((z, i) => ZK[z[0]] = { key: z[0], name: z[1], grp: z[2], cond: z[3], tv: z[4], no: i + 1 });
+const netaOpen = z => condOK(z.cond) && (z.grp !== 'd' || modeOpen('dopa'));
+function openSnapshot() { // 解放されているものの一覧（ゲーム前後で比べて「新しく解放」を出す）
+  const o = {}; for (const m in MODE_COND) if (modeOpen(m)) o['m:' + m] = 1; for (const x in SHARI_COND) if (shariOpen(x)) o['s:' + x] = 1;
+  for (const k in ZK) if (netaOpen(ZK[k])) o['n:' + k] = 1; return o;
+}
 
 const mult = () => 1 + Math.min(4, Math.floor(G.combo / 10));
 const heat = () => Math.min(1, G.combo / 40) * .7 + (G.fever > 0 ? .5 : 0) + (G.time < 10 && G.scene === 'playing' ? .2 : 0);
@@ -542,7 +837,7 @@ function spark(x, y, n, spd, life) {
 function sushiBurst(x, y, n) {
   for (let i = 0; i < n; i++) {
     const a = rnd(-3.14, 0), s = rnd(400, 1100);
-    parts.push({ t: 'i', img: IM[pick(ALL)], x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, rot: rnd(0, 6), vr: rnd(-8, 8), life: rnd(1.2, 2.2), sc: rnd(.9, 1.8), g: 1500 });
+    parts.push({ t: 'i', img: IM[pick(DECOR)], x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, rot: rnd(0, 6), vr: rnd(-8, 8), life: rnd(1.2, 2.2), sc: rnd(.9, 1.8), g: 1500 });
   }
 }
 function ring(x, y, c, r1) { parts.push({ t: 'r', x, y, life: .5, max: .5, c, r: 20, r1: r1 || 420 }); }
@@ -555,7 +850,7 @@ let rainT = 0;
 /* 背景 */
 let tAll = 0, rot = 0, waveOff = 0;
 const belt = [];
-function initBelt() { belt.length = 0; for (let x = -100; x < W + 200; x += rnd(200, 280)) belt.push({ x, k: pick(ALL), c: pick(PAL) }); }
+function initBelt() { belt.length = 0; for (let x = -100; x < W + 200; x += rnd(200, 280)) belt.push({ x, k: pick(DECOR), c: pick(PAL) }); }
 initBelt();
 let waveTile = null;
 function makeWaveTile() {
@@ -621,7 +916,7 @@ function drawBG(dt) {
   const sp = 90 + h * 420;
   for (const b of belt) {
     b.x -= sp * dt;
-    if (b.x < -160) { b.x = W + rnd(20, 180); b.k = pick(ALL); b.c = pick(PAL); }
+    if (b.x < -160) { b.x = W + rnd(20, 180); b.k = pick(DECOR); b.c = pick(PAL); }
     ctx.fillStyle = b.c; ctx.globalAlpha = .9; ctx.beginPath(); ctx.ellipse(b.x + 50, by + bh - 20, 62, 13, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     const im = IM[b.k]; if (im.complete && im.naturalWidth) ctx.drawImage(im, b.x, by + 6, im.naturalWidth * 1.6, im.naturalHeight * 1.6);
   }
@@ -669,9 +964,33 @@ function drawParts(dt) {
 }
 
 /* ===================== ゲーム進行 ===================== */
-const COURSE_T = [{ b: 2.2, k: .38 }, { b: 1.8, k: .30 }, { b: 1.6, k: .27 }]; // 1語の制限時間 = b + k×ローマ字の打鍵数（秒）
+// コースごとの難しさ。1語の制限時間 = b + k×ローマ字の打鍵数（秒）。acc=60秒かけてレーンが速くなる割合
+// tb=PERFECTで増える秒数 mt=ミスで減る秒数 fc=流したらコンボが切れる wb=ミスありで打ち切ったときの言葉ボーナス倍率
+const COURSE = [{ b: 2.2, k: .38, acc: .10, tb: .25, mt: 0, fc: false, wb: 1 },
+  { b: 1.7, k: .28, acc: .25, tb: .15, mt: .2, fc: false, wb: 1 },
+  { b: 1.3, k: .22, acc: .35, tb: 0, mt: .5, fc: true, wb: 0 }];
+const beltRate = (elapsed, c = G.course) => 1 + COURSE[c].acc * Math.min(1, elapsed / 60);
+// タグ d=ドパ用 j=寿司・上品 z=お嬢様ことば 空=どれにも
+const modeOK = (tag, m = G.mode) => m === 'mix' || (m === 'dopa' ? (tag === 'd' || tag === '') : m === 'norm' ? (tag === 'j' || tag === '') : tag !== 'd');
+const modeGroups = (m = G.mode) => m === 'mix' ? ['s', 'd'] : m === 'dopa' ? ['d'] : ['s'];
+function modeImages() { // 今のモードで流れてよい画像（解放済みのネタだけ）
+  const gs = modeGroups(), out = ZUKAN.map(z => ZK[z[0]]).filter(z => gs.includes(z.grp) && netaOpen(z) && SUSHI_DATA[z.key]).map(z => z.key);
+  return out.length ? out : ['s_akami'];
+}
+const imgOK = k => !k || !ZK[k] || netaOpen(ZK[k]);   // 図鑑に無い画像キーはそのまま出す
+const baseKey = k => k.replace(/^v_[a-z]+_/, '');      // シャリ違いの画像 → 元のネタ
+function imageFor(w) { // お題の画像を決める。シャリが酢飯以外なら、寿司はシャリ違いの画像に差し替える
+  const key = w[2] && imgOK(w[2]) ? w[2] : pick(modeImages());
+  if (G.shari === 'su' || key.startsWith('p_')) return SUSHI_DATA[key] ? key : pick(DECOR);
+  const vs = VARIANTS[G.shari];
+  if (!vs || !vs.length) return SUSHI_DATA[key] ? key : pick(DECOR);
+  const vk = 'v_' + G.shari + '_' + key;
+  if (SUSHI_DATA[vk]) return vk;
+  const ok = vs.filter(v => imgOK(baseKey(v)) && modeImages().includes(baseKey(v)));
+  return ok.length ? pick(ok) : key;
+}
 function newBag() {
-  const b = POOL[G.course].slice();
+  const b = POOL[G.course].filter(w => modeOK(w[3]) && imgOK(w[2]));
   for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
   return b;
 }
@@ -681,38 +1000,69 @@ function renderWord() { // かな・漢字・ローマ字を、打った分だ�
   $('#kana').innerHTML = `<span class="kd">${kana.slice(0, kd).join('')}</span>${kana.slice(kd).join('')}`;
   $('#jp').innerHTML = jp.map((c, i) => `<span class="c${i < k ? ' d' : ''}">${c}</span>`).join('');
   $('#romaji').innerHTML = m.html();
+  fitWord();
+}
+function fitWord() { // 長い言葉は、枠の幅に収まるまで文字を小さくする
+  const max = $('#wordbox').clientWidth; if (!max) return;
+  for (const id of ['#jp', '#kana', '#romaji']) {
+    const el = $(id); el.style.fontSize = '';
+    const w = Math.max(el.scrollWidth, el.offsetWidth);
+    if (w > max) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * max / w * .96) + 'px';
+  }
 }
 function nextWord() {
   if (!G.bag.length) G.bag = newBag();
   const w = G.bag.pop(); G.word = w; G.m = new Matcher(w[1]); G.wordMiss = false;
-  const sp = COURSE_T[G.course]; G.wordDur = sp.b + sp.k * G.m.tokens.reduce((n, t) => n + t.alts[0].length, 0); G.wordT = 0; G.dishX = W + 10;
-  const key = w[2] ? (/^[sdn]_/.test(w[2]) ? w[2] : 's_' + w[2]) : (G.course === 2 ? pick(DOUBLES) : pick(ALL));
+  const sp = COURSE[G.course]; G.wordDur = sp.b + sp.k * G.m.tokens.reduce((n, t) => n + t.alts[0].length, 0); G.wordT = 0; G.dishX = W + 10;
+  const key = imageFor(w);
   const dish = $('#dish'); dish.style.setProperty('--pc', pick(PAL.slice(0, 5))); dish.classList.remove('urgent');
   dish.style.transform = `translateX(${G.dishX}px)`;
   const im = $('#simg'); im.onload = () => { // 縦横比に合わせて皿に収まる大きさにする
     const k = Math.min(236 / im.naturalWidth, 120 / im.naturalHeight); im.style.width = im.naturalWidth * k + 'px'; im.style.height = im.naturalHeight * k + 'px';
   };
-  im.src = SUSHI_DATA[key] || SUSHI_DATA[pick(ALL)];
+  G.imgKey = SUSHI_DATA[key] ? baseKey(key) : '';
+  im.src = SUSHI_DATA[key] || SUSHI_DATA[pick(DECOR)];
   renderWord();
 }
 function wordFailed() {
   G.flowed++; sfxFlow(); flash('blue'); addShake(8);
-  popup('流れた…', '#8fb0ff'); say(pick(['流れちまったぞ！', 'もったいねぇ！', 'おいおい…']), 3); mood('c', 1200);
+  if (COURSE[G.course].fc) { G.combo = 0; G.nextFever = 30; }
+  popup(COURSE[G.course].fc ? '流れた…コンボ切れ' : '流れた…', '#8fb0ff'); call('flow', 3); mood('c', 1200);
   nextWord();
 }
 /* 大将 */
 let bubT = 0, bubP = 0, moodName = 'n', moodUntil = 0, curMood = '';
+const LINES = {
+  mix:  { start: ['へいらっしゃい！', 'らっしゃい！今日もええ顔してんな！', 'さあ、握るぜ！'],
+          perfect: ['あいよっ！', 'いい腕だ！', 'やるねぇ！', 'へい、お待ち！', 'ウマいだろ！', 'キレッキレだな！', 'ええ握りや！', '寿司職人も顔負けだ！'],
+          ok: ['まいどっ！', 'ヨシっ！', 'まあまあだ！', 'よっしゃ！'], miss: ['おっと！', '落ち着け！', 'ミスってるぞ！', 'シャリがこぼれたぜ！', '指が滑ったな！'],
+          flow: ['流れちまったぞ！', 'もったいねぇ！', 'おいおい…', '寿司が行っちまった！', '逃した魚は大きいぞ！'], c10: ['その調子だ！', 'コンボ決まってるぜ！', 'ノッてきたな！'],
+          fever: ['大トロだ！持ってけぇ！', 'ここからが本番だ！', '脂がのってきたぁ！'], last: ['ラストだ！！', '最後まで握り切れ！', 'ラストスパートだ！'], end: ['へい、お疲れさん！', 'いい勝負だったぜ！', 'また来な！'] },
+  dopa: { start: ['ドパる準備はいいか！', '脳汁ぶちまける覚悟はできてるか！', 'ジャンクの宴だ！'],
+          perfect: ['ドパってるぅ！', '脳汁ドバドバだぜ！', '最高にジャンクだ！', 'ウマすぎて罪！', 'カロリーは正義！', '背徳が止まらねぇ！'],
+          ok: ['まいどっ！', 'もっとドパれ！', 'まだまだいける！'], miss: ['落ち着けドパ！', '指がバグってるぞ！', '脳汁こぼれてるぞ！'],
+          flow: ['流れちまったぞぉ！', 'もったいねぇドパ！', 'ポテトが逃げた！'], c10: ['その調子でドパれ！', 'ドパ加速してる！', 'いいぞ、もっとだ！'],
+          fever: ['大トロだ！ドパれぇぇ！', 'ドパドパMAXだぁ！', '全部乗せだ！'], last: ['ラストだ！ドパれ！！', '燃え尽きるまでドパれ！'], end: ['へい、ドパ神おつかれ！', '胃もたれするまで食え！'] },
+  jou:  { start: ['ごきげんようざます', 'ようこそお越しくださいました', '本日もお上品にまいりましょう'],
+          perfect: ['おほほ、お見事ですわ', 'まあ、お上品ざます', 'よろしくてよ！', 'なんて優雅な指さばき', 'まあ素敵、拍手ですわ', '見惚れてしまいますわ'],
+          ok: ['ごきげんよう', 'ええ、結構ざます', 'よろしいんじゃなくて？'], miss: ['あら、お指が滑りましたわ', '落ち着いてざます', 'あらあら、お行儀が悪いですわよ'],
+          flow: ['あらあら流れてしまいましたわ', 'おほほ、もったいないざます', 'お寿司が行ってしまいましたわ'], c10: ['その調子ですわ', '素晴らしいリズムざます', 'まあ、お上手！'],
+          fever: ['大トロざますわぁぁ！', 'ああ、品がなくなってきましたわ！', 'ざますざます！'], last: ['ラストですわよ！', '最後までお上品にざます！'], end: ['ごきげんよう、お疲れ様ざます', 'また遊びにいらしてね', 'お粗末さまでした']}
+};
+LINES.norm = LINES.mix;
+const line = k => pick(LINES[G.mode][k]);
+function call(kind, p) { say(line(kind), p); }   // 吹き出しの文字だけ（声はなし）
 function say(t, p = 1) {
-  const now = performance.now(); if (now < bubT && p < bubP) return;
-  bubT = now + 1400; bubP = p; const b = $('#bubble'); b.textContent = t; restart(b, 'show');
+  const now = performance.now(); if (now < bubT && p < bubP) return false;
+  bubT = now + 1400; bubP = p; const b = $('#bubble'); b.textContent = t; restart(b, 'show'); return true;
 }
 function mood(n, ms) { moodName = n; moodUntil = performance.now() + ms; }
 function chefTick(now) {
   const m = now < moodUntil ? moodName : (G.fever > 0 ? 's' : 'n');
-  if (m !== curMood) { curMood = m; $('#chef').className = 'm-' + m; }
+  const key = m + G.mode; if (key !== curMood) { curMood = key; $('#chef').className = 'm-' + m + (G.mode === 'jou' ? ' jou' : ''); }
 }
-function chefJump() { restart($('#chefsvg'), 'jump'); }
-$('#chefsvg').addEventListener('animationend', e => { if (e.animationName === 'cjump') e.target.classList.remove('jump'); });
+function chefJump() { restart($(G.mode === 'jou' ? '#okamisvg' : '#chefsvg'), 'jump'); }
+document.querySelectorAll('.csvg').forEach(el => el.addEventListener('animationend', e => { if (e.animationName === 'cjump') e.target.classList.remove('jump'); }));
 function hud() {
   $('#score').textContent = Math.floor(G.score).toLocaleString();
   const t = Math.max(0, G.time);
@@ -726,24 +1076,29 @@ function hud() {
   else { gf.classList.remove('on'); gf.style.width = ((G.combo % 30) / 30 * 100) + '%'; }
 }
 function startGame() {
-  audioInit();
+  audioInit(); curMood = '';
   Object.assign(G, { scene: 'countdown', score: 0, combo: 0, maxCombo: 0, miss: 0, keys: 0, words: 0, perfect: 0, time: 60, fever: 0,
-    nextFever: 30, m: null, bag: [], cdT: 0, cdStep: -1, lastSec: 99, elapsed: 0, feverCount: 0, wordT: 0, wordDur: 5, dishX: 99999, flowed: 0 });
+    nextFever: 30, m: null, bag: [], cdT: 0, cdStep: -1, lastSec: 99, elapsed: 0, feverCount: 0, wordT: 0, wordDur: 5, dishX: 99999, flowed: 0,
+    kt: [], peak: 0, newGot: [], imgKey: '', before: openSnapshot() });
   $('#title').classList.add('hidden'); $('#result').classList.add('hidden'); $('#game').classList.remove('hidden');
   $('#wordbox').classList.add('hidden'); $('#best').textContent = getHi(G.course).toLocaleString();
   cv.classList.remove('fever'); hud();
-  $('#dish').style.transform = `translateX(${W + 10}px)`; bubT = 0; bubP = 0; moodUntil = 0; say('へいらっしゃい！', 5);
+  setDecor(); initBelt();
+  $('#dish').style.transform = `translateX(${W + 10}px)`; bubT = 0; bubP = 0; moodUntil = 0; call('start', 5);
 }
 function beginPlay() {
   G.scene = 'playing'; $('#wordbox').classList.remove('hidden'); nextWord(); bgmStart();
 }
 function startFever() {
   G.fever = 8; G.feverCount++;
-  sfxFever(); banner('大トロFEVER!!', '#ffe14d', 1.0, 'clamp(48px,9vw,150px)'); addShake(14); say('大トロだ！持ってけぇ！', 5);
+  sfxFever(); banner('大トロFEVER!!', '#ffe14d', 1.0, 'clamp(48px,9vw,150px)'); addShake(14); call('fever', 5);
   const x = W / 2, y = H * .45; ring(x, y, '#ffe14d', 900); ring(x, y, '#ff2d95', 700); sushiBurst(x, y, 12); confetti(50);
 }
 function onCorrect(res) {
   G.keys++; G.combo++; if (G.combo > G.maxCombo) G.maxCombo = G.combo;
+  // 瞬間速度：直近2秒の打鍵数 ÷ 2（開始から2秒たつまでは測らない）
+  G.kt.push(G.elapsed); while (G.kt.length && G.kt[0] <= G.elapsed - 2) G.kt.shift();
+  if (G.elapsed >= 2) G.peak = Math.max(G.peak, G.kt.length / 2);
   const fm = G.fever > 0 ? 2 : 1;
   G.score += 10 * mult() * fm;
   if (G.fever > 0) G.fever = Math.min(12, G.fever + .15);
@@ -754,35 +1109,42 @@ function onCorrect(res) {
   restart($('#simg'), 'hit'); restart($('#comboNum'), 'bump');
   addShake(G.fever > 0 ? 1.5 : G.combo >= 20 ? 6 : G.combo >= 10 ? 3.5 : 1.5);
   if (G.combo % 10 === 0 && G.combo > 0 && G.fever <= 0) {
-    ring(x, y, '#ff2d95', 600); popup(G.combo + ' COMBO!!', '#2df3ff'); say('その調子だ！', 2); sfxWord(true); addShake(14); confetti(30);
+    ring(x, y, '#ff2d95', 600); popup(G.combo + ' COMBO!!', '#2df3ff'); call('c10', 2); sfxWord(true); addShake(14); confetti(30);
   }
   if (G.fever <= 0 && G.combo >= G.nextFever) { startFever(); G.nextFever += 30; }
   renderWord();
   if (res === 'end') wordDone();
 }
 const PERF = ['PERFECT!!', 'ウマすぎ!!', 'ヤバすぎ!!', 'トロける〜!!', '握った!!', 'シャリ神!!', 'うめぇぇ!!'];
+function collect(k) { // 打ち切ったネタを図鑑にのせる
+  if (!k || !ZK[k] || SV.got[k]) return;
+  SV.got[k] = 1; G.newGot.push(k); persist();
+  const t = $('#toast'); t.innerHTML = `📖 図鑑に登録！ <b style="color:#ffe14d">${ZK[k].name}</b>`; restart(t, 'show');
+}
 function wordDone() {
   G.words++; const perfect = !G.wordMiss; if (perfect) G.perfect++;
+  collect(G.imgKey);
   const len = G.m.tokens.length, fm = G.fever > 0 ? 2 : 1;
-  G.score += len * 20 * mult() * (perfect ? 2 : 1) * fm;
-  if (perfect) G.time = Math.min(65, G.time + .25);
+  G.score += len * 20 * mult() * (perfect ? 2 : COURSE[G.course].wb) * fm;
+  if (perfect) G.time = Math.min(65, G.time + COURSE[G.course].tb);
   const [x, y] = wordCenter();
   sfxWord(perfect); addShake(G.fever > 0 ? 4 : perfect ? 12 : 7);
   spark(x, y, 50, 900, 1); sushiBurst(x, y, perfect ? 12 : 6); ring(x, y, '#ffe14d', 520); if (perfect) { ring(x, y, '#ff2d95', 380); confetti(24); }
   popup(perfect ? pick(PERF) : pick(['ナイス!', 'ヨシ!', 'いい握り!']), perfect ? pick(PAL.slice(0, 5)) : '#ffffff');
-  if (perfect) { mood('h', 800); chefJump(); say(pick(['あいよっ！', 'いい腕だ！', 'やるねぇ！', 'へい、お待ち！', 'ウマいだろ！']), 2); } else say(pick(['まいどっ！', 'ヨシっ！']), 1);
+  if (perfect) { mood('h', 800); chefJump(); call('perfect', 2); } else call('ok', 1);
   if (perfect && G.time < 75) { /* +1s表示は省略 */ }
   nextWord();
 }
 function onMiss() {
   G.miss++; G.combo = 0; G.nextFever = 30; G.wordMiss = true;
+  if (COURSE[G.course].mt) G.time = Math.max(0.01, G.time - COURSE[G.course].mt);
   sfxMiss(); flash('red'); addShake(14);
-  if (Math.random() < .5) say(pick(['おっと！', '落ち着け！', 'ミスってるぞ！']), 1);
+  if (Math.random() < .5) call('miss', 1);
   restart($('#wordbox'), 'miss'); setTimeout(() => $('#wordbox').classList.remove('miss'), 300);
   spark(...wordCenter(), 16, 400, .5);
 }
 function finish() {
-  G.scene = 'over'; bgmStop(); sfxEnd(); say('へい、お疲れさん！', 5); mood('h', 2000); G.fever = 0; cv.classList.remove('fever');
+  G.scene = 'over'; bgmStop(); sfxEnd(); call('end', 5); mood('h', 2000); G.fever = 0; cv.classList.remove('fever');
   banner('TIME UP!!', '#ff3b2b', 1.6); flash('white'); addShake(30);
   setTimeout(showResult, 1700);
 }
@@ -791,22 +1153,42 @@ const RANK_NAMES = [['皿洗い', 'まずはお皿を洗うところから。'],
   ['修行中', '包丁さばきが板についてきた。'], ['若手', 'カウンターに立てるぞ。'], ['一人前', 'ようやく一人前。客が来る。'],
   ['板前', 'いい握りだ。常連がついた。'], ['職人', '指先が音速を超えはじめた。'], ['親方', '弟子が見とれている。'],
   ['名人', '手元が残像になっている。'], ['大将', '店の看板を背負う腕前。'], ['寿司神', '全ネタがひれ伏した。伝説だ。']];
-const RANK_TH = { // 皿洗い(0点)の次から: 毎秒 1.4 / 2.1 / 2.8 / 3.5 / 4.1 / 4.7 / 5.2 / 5.7 / 6.2 / 6.6 / 7.0 打鍵
-  0: [0, 3700, 12400, 18700, 24000, 28300, 33200, 37200, 40600, 43700, 47100, 49300],
-  1: [0, 2000, 8000, 19400, 27100, 32100, 37000, 41300, 45600, 49200, 52500, 55800],
-  2: [0, 2200, 4200, 15100, 24800, 30700, 36500, 40400, 45300, 49700, 52800, 56700] };
+const GOD_ACC = 98; // 寿司神に必要な正確率（%）
+const RANK_TH = __RANK_TH__; // 試算で作る（calibrate_rank.js → src/rank_th.json）。RANK_TH[モード][コース]
+function recordPlay(sc) { // 1プレイ分を記録に足す
+  const st = SV.st;
+  st.plays++; st.keys += G.keys; st.words += G.words; st.perfect += G.perfect; st.fever += G.feverCount;
+  if (G.mode === 'dopa' || G.mode === 'mix') st.dk += G.keys;
+  st.score = Math.max(st.score, sc); st.kps = Math.max(st.kps, Math.round(G.peak * 10) / 10); st.combo = Math.max(st.combo, G.maxCombo);
+  SV.played[G.mode] = 1; persist();
+}
+function unlockHTML() { // ゲーム前と比べて新しく解放されたものと、図鑑に載ったものを、種類ごとに1行のチップにまとめる
+  const now = openSnapshot(), big = [], neta = [];
+  for (const k in now) if (!G.before[k]) {
+    const [t, id] = k.split(':');
+    if (t === 'm') big.push(MODES[id].name + 'モード'); else if (t === 's') big.push('シャリ「' + SHARIS[id] + '」'); else neta.push(ZK[id].name);
+  }
+  const row = (cls, head, items, max) => items.length ? `<div class="urow ${cls}"><span class="uh">${head}</span>`
+    + items.slice(0, max).map(n => `<span class="chip2">${n}</span>`).join('') + (items.length > max ? `<span class="chip2">ほか ${items.length - max}</span>` : '') + '</div>' : '';
+  return row('big', '🔓 解放！', big, 9) + row('ng', `📖 図鑑に登録 ${G.newGot.length}種`, G.newGot.map(k => ZK[k].name), 8) + row('nn', `🍣 新ネタ ${neta.length}種が流れるように`, neta, 8);
+}
 function showResult() {
   const sc = Math.floor(G.score), hi = getHi(G.course), isHi = sc > hi; if (isHi) setHi(G.course, sc);
-  const th = RANK_TH[G.course]; let ri = 0; th.forEach((v, i) => { if (sc >= v) ri = i; });
+  recordPlay(sc);
+  $('#unlocks').innerHTML = unlockHTML(); $('#result').scrollTop = 0;
+  const acc = G.keys + G.miss ? Math.round(G.keys / (G.keys + G.miss) * 1000) / 10 : 0;
+  const th = RANK_TH[G.mode][G.course]; let ri = 0; th.forEach((v, i) => { if (sc >= v) ri = i; });
+  const godMiss = ri === 11 && acc < GOD_ACC; if (godMiss) ri = 10;   // 点は届いても、正確率が足りなければ大将どまり
   const r = [th[ri], RANK_NAMES[ri][0], RANK_NAMES[ri][1]];
+  G.rankName = r[1]; G.acc = acc; rkPrepare(sc);
   $('#game').classList.add('hidden'); $('#result').classList.remove('hidden'); G.scene = 'result';
   $('#rank').textContent = r[1]; $('#rcm').textContent = r[2];
-  $('#nextrank').textContent = ri < 11 ? `次のランク「${RANK_NAMES[ri + 1][0]}」まで あと ${(th[ri + 1] - sc).toLocaleString()} 点` : '最高ランク到達！';
+  $('#rmode').textContent = `${MODES[G.mode].name} ／ ${['梅', '竹', '松'][G.course]} ／ シャリ：${SHARIS[G.shari]}`;
+  $('#nextrank').textContent = godMiss ? `点は寿司神ライン！ でも正確率 ${acc}%。寿司神は正確率 ${GOD_ACC}% 以上が条件` : ri < 11 ? `次のランク「${RANK_NAMES[ri + 1][0]}」まで あと ${(th[ri + 1] - sc).toLocaleString()} 点` + (ri === 10 ? `（正確率 ${GOD_ACC}% 以上も必要）` : '') : '最高ランク到達！';
   $('#ladder').innerHTML = RANK_NAMES.map((n, i) => `<span class="${i === ri ? 'cur' : i < ri ? 'on' : ''}">${n[0]} ${th[i].toLocaleString()}</span>`).join('');
   $('#newhi').textContent = isHi ? '★ NEW RECORD!! ★' : '';
-  const acc = G.keys + G.miss ? Math.round(G.keys / (G.keys + G.miss) * 1000) / 10 : 0;
   $('#stats').innerHTML = [['最高コンボ', G.maxCombo], ['正確率', acc + '%'], ['ミス', G.miss], ['流れた', G.flowed], ['握った数', G.words],
-    ['PERFECT', G.perfect], ['打鍵数', G.keys], ['打鍵/秒', (G.keys / Math.max(1, G.elapsed)).toFixed(1)], ['FEVER', G.feverCount + '回'], ['BEST', Math.max(sc, hi).toLocaleString()]]
+    ['PERFECT', G.perfect], ['打鍵数', G.keys], ['打鍵/秒', (G.keys / Math.max(1, G.elapsed)).toFixed(1)], ['瞬間速度', G.peak.toFixed(1) + '打/秒'], ['BEST', Math.max(sc, hi).toLocaleString()]]
     .map(([a, b]) => `<div><i>${a}</i>${b}</div>`).join('');
   const el = $('#rscore'), t0 = performance.now();
   (function cu(now) { const k = Math.min(1, (now - t0) / 1200); el.textContent = Math.floor(sc * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(cu); })(t0);
@@ -815,13 +1197,131 @@ function showResult() {
 }
 function toTitle() {
   G.scene = 'title'; bgmStop(); cv.classList.remove('fever'); G.fever = 0;
-  $('#game').classList.add('hidden'); $('#result').classList.add('hidden'); $('#title').classList.remove('hidden'); showHiLine();
+  $('#game').classList.add('hidden'); $('#result').classList.add('hidden'); $('#title').classList.remove('hidden'); paintSel();
 }
-function showHiLine() { $('#hiline').textContent = `ハイスコア：梅 ${getHi(0).toLocaleString()} ／ 竹 ${getHi(1).toLocaleString()} ／ 松 ${getHi(2).toLocaleString()}`; }
-function selCourse(c) {
-  G.course = c; document.querySelectorAll('.course').forEach(e => e.classList.toggle('sel', +e.dataset.c === c));
-  if (AC) tone(660 + c * 160, AC.currentTime, .12, 'square', .1);
+function showHiLine() { const f = c => getHi(c).toLocaleString(); $('#hiline').textContent = `ハイスコア（${MODES[G.mode].name}）：梅 ${f(0)} ／ 竹 ${f(1)} ／ 松 ${f(2)}`; }
+const MODES = { norm: { name: 'ノーマル' }, jou: { name: 'ごきげんよう' }, dopa: { name: 'ドパ全開' }, mix: { name: 'ごちゃ混ぜ' } };
+const SHARIS = { su: '酢飯', tapi: '酢タピオカ', tanishi: 'ジャンボタニシの卵', ketchup: 'ケチャップライス', chahan: 'チャーハン' };
+function saveSel() { try { localStorage.setItem('dopasushi.sel', JSON.stringify({ m: G.mode, c: G.course, s: G.shari })); } catch (e) {} }
+function loadSel() { try { const v = JSON.parse(localStorage.getItem('dopasushi.sel') || 'null'); if (v) { if (MODES[v.m]) G.mode = v.m; if ([0, 1, 2].includes(v.c)) G.course = v.c; if (SHARIS[v.s]) G.shari = v.s; } } catch (e) {} fixSel(); }
+function fixSel() { if (!modeOpen(G.mode)) G.mode = 'norm'; if (!shariOpen(G.shari)) G.shari = 'su'; }
+function setDecor() { const d = modeImages().filter(k => IM[k]); DECOR = d.length ? d : ALL; }
+function paintSel() {
+  fixSel();
+  $('#sumline').innerHTML = `<b>${MODES[G.mode].name}</b> × <b>${['梅', '竹', '松'][G.course]}</b> × シャリ：<b>${SHARIS[G.shari]}</b>`;
+  document.querySelectorAll('[data-m]').forEach(e => {
+    const m = e.dataset.m, open = modeOpen(m); e.classList.toggle('sel', m === G.mode); e.classList.toggle('lock', !open);
+    let lk = e.querySelector('.lk'); if (!open) { if (!lk) { lk = document.createElement('span'); lk.className = 'lk'; e.appendChild(lk); } lk.textContent = '🔒 ' + condText(MODE_COND[m]) + condProg(MODE_COND[m]); } else if (lk) lk.remove();
+  });
+  document.querySelectorAll('[data-c]').forEach(e => e.classList.toggle('sel', +e.dataset.c === G.course));
+  document.querySelectorAll('[data-s]').forEach(e => {
+    const x = e.dataset.s, open = shariOpen(x); e.classList.toggle('sel', x === G.shari); e.classList.toggle('lock', !open);
+    let lk = e.querySelector('.lk'); if (!open) { if (!lk) { lk = document.createElement('span'); lk.className = 'lk'; e.appendChild(lk); } lk.textContent = '🔒'; } else if (lk) lk.remove();
+    e.title = open ? '' : '解放条件：' + condText(SHARI_COND[x]) + condProg(SHARI_COND[x]);
+  });
+  const st = SV.st;
+  $('#progline').innerHTML = `図鑑 <b>${gotCount()}</b> / ${ZUKAN.length} ・ 累計 <b>${st.keys.toLocaleString()}</b> 打鍵 ・ 最高瞬間速度 <b>${st.kps.toFixed(1)}</b> 打/秒 ・ 最高 <b>${st.score.toLocaleString()}</b> 点`
+    + (canStore ? '' : '<br><span style="color:#ff7ac0">この環境では記録を保存できません。続きは「記録の引き継ぎ」のコードで持ち出してください。</span>');
+  showHiLine(); setDecor();
 }
+function lockNote(text) { const n = $('#locknote'); n.textContent = text; restart(n, 'bump'); if (AC) tone(160, AC.currentTime, .15, 'square', .08, 90); }
+function selCourse(c) { G.course = c; paintSel(); saveSel(); if (AC) tone(660 + c * 160, AC.currentTime, .12, 'square', .1); }
+function selMode(m) {
+  if (!modeOpen(m)) { lockNote(`🔒 「${MODES[m].name}」の解放条件：${condText(MODE_COND[m])}${condProg(MODE_COND[m])}`); return; }
+  G.mode = m; $('#locknote').textContent = ''; paintSel(); saveSel(); initBelt(); if (AC) tone(440 + Object.keys(MODES).indexOf(m) * 200, AC.currentTime, .12, 'square', .1);
+}
+function selShari(x) {
+  if (!shariOpen(x)) { lockNote(`🔒 シャリ「${SHARIS[x]}」の解放条件：${condText(SHARI_COND[x])}${condProg(SHARI_COND[x])}`); return; }
+  G.shari = x; $('#locknote').textContent = ''; paintSel(); saveSel(); if (AC) tone(300 + Object.keys(SHARIS).indexOf(x) * 90, AC.currentTime, .12, 'triangle', .12);
+}
+
+/* ===================== ランキング（モード×コースごとのトップ20。この端末に保存し、引き継ぎコードにも入る） ===================== */
+const RK_MAX = 20, CN = ['梅', '竹', '松'];
+const escH = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rkKey = (m = G.mode, c = G.course) => m + '_' + c;
+const rkList = (m, c) => Array.isArray(SV.rk[rkKey(m, c)]) ? SV.rk[rkKey(m, c)] : [];
+const rkQualify = (sc, m, c) => { const l = rkList(m, c); return sc > 0 && (l.length < RK_MAX || sc > l[l.length - 1].s); };
+let rkPend = null, rkView = { m: 'norm', c: 1, hl: -1 };
+function rkPrepare(sc) { // 結果画面：トップ20に入っていたら名前の登録欄を出す
+  const box = $('#rkentry'), q = rkQualify(sc, G.mode, G.course);
+  rkPend = q ? { s: sc, m: G.mode, c: G.course, r: G.rankName, a: G.acc } : null;
+  if (!q) { box.classList.add('hidden'); return; }
+  const l = rkList(G.mode, G.course), pos = l.filter(e => e.s >= sc).length + 1;
+  $('#rkhead').textContent = `🏆 ${MODES[G.mode].name}・${CN[G.course]} のランキング ${pos}位 に入りました！ 名前を登録してください`;
+  $('#rkname').value = SV.nm || ''; $('#rkmsg').textContent = '';
+  box.classList.remove('hidden');
+  setTimeout(() => { if (rkPend && G.scene === 'result') { const i = $('#rkname'); i.focus(); i.select(); } }, 400);
+}
+function rkSubmit() {
+  if (!rkPend) return;
+  const name = $('#rkname').value.replace(/\s+/g, ' ').trim().slice(0, 10);
+  if (!name) { $('#rkmsg').textContent = '名前を1文字以上入れてください'; $('#rkname').focus(); return; }
+  const e = { n: name, s: rkPend.s, r: rkPend.r, a: rkPend.a, d: new Date().toISOString().slice(0, 10), id: Date.now() };
+  const l = rkList(rkPend.m, rkPend.c).concat([e]).sort((x, y) => y.s - x.s || x.id - y.id).slice(0, RK_MAX);
+  SV.rk[rkKey(rkPend.m, rkPend.c)] = l; SV.nm = name; persist();
+  rkView = { m: rkPend.m, c: rkPend.c, hl: e.id }; rkPend = null;
+  $('#rkname').blur(); $('#rkentry').classList.add('hidden');
+  openRank(true);
+}
+function openRank(keep) {
+  if (!keep) rkView = { m: G.mode, c: G.course, hl: -1 };
+  openOv('ranking'); renderRank();
+}
+function renderRank() {
+  document.querySelectorAll('[data-rm]').forEach(e => e.classList.toggle('sel', e.dataset.rm === rkView.m));
+  document.querySelectorAll('[data-rc]').forEach(e => e.classList.toggle('sel', +e.dataset.rc === rkView.c));
+  const l = rkList(rkView.m, rkView.c);
+  $('#rktitle').textContent = `${MODES[rkView.m].name} ・ ${CN[rkView.c]}`;
+  $('#rktable').innerHTML = l.length ? '<tr><th>順位</th><th>名前</th><th>スコア</th><th>ランク</th><th>正確率</th><th>日付</th></tr>' + l.map((e, i) => {
+    const no = l.filter(x => x.s > e.s).length + 1;
+    return `<tr class="${e.id === rkView.hl ? 'me' : ''}${no <= 3 ? ' top' + no : ''}"><td>${no}</td><td class="nm">${escH(e.n)}</td><td class="sc">${(+e.s || 0).toLocaleString()}</td><td>${escH(e.r || '')}</td><td>${+e.a || 0}%</td><td>${escH(e.d || '')}</td></tr>`;
+  }).join('') : '<tr><td class="empty">まだ記録がありません。トップ20に入ると名前を登録できます。</td></tr>';
+  const me = $('#rktable tr.me'); if (me) me.scrollIntoView({ block: 'center' });
+}
+
+/* ===================== 図鑑 ===================== */
+let ztab = 's';
+let ovBack = 'title';
+function openOv(id) { if (G.scene === 'title' || G.scene === 'result') ovBack = G.scene; $('#' + id).classList.remove('hidden'); G.scene = id; }
+function closeOv() { $('#zukan').classList.add('hidden'); $('#xfer').classList.add('hidden'); $('#ranking').classList.add('hidden'); $('#zdetail').classList.add('hidden'); G.scene = ovBack; if (ovBack === 'title') paintSel(); }
+function openZukan() { openOv('zukan'); renderZukan(); }
+function renderZukan() {
+  const st = SV.st;
+  $('#zstats').innerHTML = [['図鑑', `${gotCount()} / ${ZUKAN.length}`], ['あそんだ回数', st.plays], ['累計打鍵', st.keys.toLocaleString()], ['最高瞬間速度', st.kps.toFixed(1) + ' 打/秒'],
+    ['最高スコア', st.score.toLocaleString()], ['最大コンボ', st.combo], ['PERFECT', st.perfect.toLocaleString()], ['ドパ打鍵', st.dk.toLocaleString()]].map(([a, b]) => `<span>${a} <b>${b}</b></span>`).join('');
+  document.querySelectorAll('[data-zt]').forEach(e => e.classList.toggle('sel', e.dataset.zt === ztab));
+  const list = ZUKAN.map(z => ZK[z[0]]).filter(z => z.grp === ztab);
+  $('#zgrid').innerHTML = list.map(z => {
+    const no = String(z.no).padStart(2, '0');
+    if (SV.got[z.key]) return `<div class="zc got" data-k="${z.key}"><span class="zno">No.${no}</span>${SV.seen[z.key] ? '' : '<span class="znew">NEW</span>'}<img src="${SUSHI_DATA[z.key] || ''}" alt=""><div class="zn">${z.name}</div></div>`;
+    if (netaOpen(z)) return `<div class="zc open" data-k="${z.key}"><span class="zno">No.${no}</span><img src="${SUSHI_DATA[z.key] || ''}" alt=""><div class="zn">？？？</div><div class="zcond">流れてくるよ。打ち切ると登録</div></div>`;
+    const c = z.grp === 'd' && !modeOpen('dopa') ? ['mode', 'dopa'] : z.cond, [a, b] = condNow(c);
+    return `<div class="zc lock"><span class="zno">No.${no}</span><div class="zq">？</div><div class="zcond">🔒 ${condText(c)}</div>${['both', 'mode'].includes(c[0]) ? '' : `<div class="zbar"><i style="width:${Math.min(100, a / b * 100)}%"></i></div>`}</div>`;
+  }).join('');
+}
+function showDetail(k) {
+  const z = ZK[k]; if (!z) return;
+  if (!SV.got[k]) { $('#zdimg').src = SUSHI_DATA[k] || ''; $('#zdimg').style.filter = 'brightness(0)'; $('#zdname').textContent = '？？？'; $('#zdtext').textContent = 'まだ握っていないネタ。レーンに流れてきたら打ち切ろう。'; }
+  else { $('#zdimg').src = SUSHI_DATA[k] || ''; $('#zdimg').style.filter = ''; $('#zdname').textContent = z.name; $('#zdtext').textContent = z.tv; if (!SV.seen[k]) { SV.seen[k] = 1; persist(); renderZukan(); } }
+  $('#zdetail').classList.remove('hidden');
+}
+
+/* ===================== 引き継ぎコード（記録を文字列にして持ち運ぶ。サーバーは使わない） ===================== */
+function hash36(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) >>> 0; return (h % 1679616).toString(36).padStart(4, '0'); }
+function exportCode() {
+  const js = JSON.stringify(SV), b64 = btoa(unescape(encodeURIComponent(js))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return 'DOPA1-' + b64 + '-' + hash36(b64);
+}
+function importCode(code) {
+  const m = String(code).replace(/\s+/g, '').match(/^DOPA1-([A-Za-z0-9_-]+)-([0-9a-z]{4})$/);
+  if (!m || hash36(m[1]) !== m[2]) throw new Error('コードが正しくありません。最初から最後まで、欠けずにコピーできているか確かめてください。');
+  let b = m[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+  const sv = JSON.parse(decodeURIComponent(escape(atob(b))));
+  if (!sv || sv.v !== 1 || !sv.st) throw new Error('このゲームの引き継ぎコードではないようです。');
+  return sv;
+}
+let xArmed = 0;
+function openXfer() { openOv('xfer'); $('#xout').value = exportCode(); $('#xin').value = ''; $('#xmsg').textContent = ''; xArmed = 0; $('#xload').textContent = '読み込む'; }
 
 /* ===================== 入力 ===================== */
 function codeToCh(code) {
@@ -832,20 +1332,30 @@ function codeToCh(code) {
 addEventListener('pointerdown', audioInit, true);
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  audioInit();
   const c = e.code;
+  if (e.target.id === 'rkname') { if (c === 'Escape') e.target.blur(); else { if (c === 'Enter' && !e.isComposing) { e.preventDefault(); rkSubmit(); } return; } }   // ランキングの名前入力中（日本語の変換確定の Enter は除く）
+  if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) && c !== 'Escape') return;   // 引き継ぎコードの入力中
+  audioInit();
   if (c === 'Tab' || c === 'Space' || c === 'Enter' || c === 'Escape') e.preventDefault();
   if (e.repeat) return;
   if (c === 'KeyM' && G.scene !== 'playing') { toggleMute(); return; }
+  if (G.scene === 'zukan' || G.scene === 'xfer' || G.scene === 'ranking') {
+    if (c === 'Escape') { if (!$('#zdetail').classList.contains('hidden')) $('#zdetail').classList.add('hidden'); else closeOv(); }
+    return;
+  }
   if (G.scene === 'title') {
-    if (c === 'Digit1' || c === 'Numpad1') selCourse(0);
+    if (c === 'KeyZ') { openZukan(); return; } if (c === 'KeyX') { openXfer(); return; } if (c === 'KeyL') { openRank(); return; }
+    const MK = { KeyQ: 'norm', KeyW: 'jou', KeyE: 'dopa', KeyR: 'mix' }, SK = { KeyA: 'su', KeyS: 'tapi', KeyD: 'tanishi', KeyF: 'ketchup', KeyG: 'chahan' };
+    if (MK[c]) selMode(MK[c]); else if (SK[c]) selShari(SK[c]);
+    else if (c === 'Digit1' || c === 'Numpad1') selCourse(0);
     else if (c === 'Digit2' || c === 'Numpad2') selCourse(1);
     else if (c === 'Digit3' || c === 'Numpad3') selCourse(2);
     else if (c === 'ArrowLeft') selCourse(Math.max(0, G.course - 1));
     else if (c === 'ArrowRight') selCourse(Math.min(2, G.course + 1));
     else if (c === 'Enter' || c === 'Space') startGame();
   } else if (G.scene === 'result') {
-    if (c === 'Enter' || c === 'Space') startGame(); else if (c === 'Escape') toTitle();
+    if (rkPend && (c === 'Enter' || c === 'Space')) { $('#rkname').focus(); return; }   // 名前の登録がまだ
+    if (c === 'Enter' || c === 'Space') startGame(); else if (c === 'Escape') toTitle(); else if (c === 'KeyZ') openZukan(); else if (c === 'KeyL') openRank();
   } else if (G.scene === 'playing') {
     if (c === 'Escape') { toTitle(); return; }
     const ch = codeToCh(c); if (!ch) return;
@@ -854,9 +1364,50 @@ addEventListener('keydown', e => {
     hud();
   } else if (G.scene === 'countdown' && c === 'Escape') toTitle();
 });
-function toggleMute() { muted = !muted; if (MG) MG.gain.value = muted ? 0 : .6; $('#mute').textContent = (muted ? '🔇' : '🔊') + ' M'; }
-$('#mute').addEventListener('click', () => { audioInit(); toggleMute(); });
-document.querySelectorAll('.course').forEach(e => e.addEventListener('click', () => { audioInit(); selCourse(+e.dataset.c); }));
+function toggleMute() { muted = !muted; applyVol(); $('#mute').textContent = (muted ? '🔇' : '🔊') + ' 音量'; $('#vmute').textContent = muted ? 'ミュート解除（M）' : 'ミュートにする（M）'; }
+$('#mute').addEventListener('click', () => { audioInit(); $('#volpanel').classList.toggle('hidden'); });
+$('#volx').addEventListener('click', () => $('#volpanel').classList.add('hidden'));
+$('#vmute').addEventListener('click', () => { audioInit(); toggleMute(); });
+for (const k of ['master', 'bgm', 'se']) {
+  const el = $('#v_' + k); el.value = Math.round(VOL[k] * 100); $('#vn_' + k).textContent = el.value;
+  el.addEventListener('input', () => { audioInit(); VOL[k] = el.value / 100; $('#vn_' + k).textContent = el.value; applyVol(); saveVol(); });
+  el.addEventListener('change', () => { // 離したときに試し聴き。キー入力の邪魔にならないよう、フォーカスも外す
+    if (k === 'se' && AC) sfxKey(7, false);
+    el.blur();
+  });
+}
+document.querySelectorAll('[data-c]').forEach(e => e.addEventListener('click', () => { audioInit(); selCourse(+e.dataset.c); }));
+document.querySelectorAll('[data-m]').forEach(e => e.addEventListener('click', () => { audioInit(); selMode(e.dataset.m); }));
+document.querySelectorAll('[data-s]').forEach(e => e.addEventListener('click', () => { audioInit(); selShari(e.dataset.s); }));
+$('#rAgain').addEventListener('click', () => { audioInit(); if (G.scene === 'result') startGame(); });
+$('#rTitle').addEventListener('click', () => { if (G.scene === 'result') toTitle(); });
+$('#rZukan').addEventListener('click', () => { if (G.scene === 'result') openZukan(); });
+$('#bZukan').addEventListener('click', () => { audioInit(); openZukan(); });
+$('#bXfer').addEventListener('click', () => { audioInit(); openXfer(); });
+$('#bRank').addEventListener('click', () => { audioInit(); openRank(); });
+$('#rRank').addEventListener('click', () => { if (G.scene === 'result') openRank(); });
+$('#rkok').addEventListener('click', rkSubmit);
+$('#rkskip').addEventListener('click', () => { rkPend = null; $('#rkname').blur(); $('#rkentry').classList.add('hidden'); });
+document.querySelectorAll('[data-rm]').forEach(e => e.addEventListener('click', () => { rkView.m = e.dataset.rm; renderRank(); }));
+document.querySelectorAll('[data-rc]').forEach(e => e.addEventListener('click', () => { rkView.c = +e.dataset.rc; renderRank(); }));
+document.querySelectorAll('[data-close]').forEach(e => e.addEventListener('click', closeOv));
+document.querySelectorAll('[data-zt]').forEach(e => e.addEventListener('click', () => { ztab = e.dataset.zt; renderZukan(); }));
+$('#zgrid').addEventListener('click', e => { const c = e.target.closest('.zc'); if (c && c.dataset.k) showDetail(c.dataset.k); });
+$('#zdclose').addEventListener('click', () => $('#zdetail').classList.add('hidden'));
+$('#zdetail').addEventListener('click', e => { if (e.target.id === 'zdetail') $('#zdetail').classList.add('hidden'); });
+$('#xcopy').addEventListener('click', () => {
+  const t = $('#xout'); t.focus(); t.select();
+  const done = ok => { $('#xmsg').textContent = ok ? 'コピーしました。メモ帳などに貼って保存してください。' : 'コピーできませんでした。上の枠を選んで手動でコピーしてください。'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(() => done(true), () => done(document.execCommand && document.execCommand('copy')));
+  else done(document.execCommand && document.execCommand('copy'));
+});
+$('#xload').addEventListener('click', () => {
+  let sv; try { sv = importCode($('#xin').value); } catch (err) { $('#xmsg').textContent = err.message; xArmed = 0; $('#xload').textContent = '読み込む'; return; }
+  if (!xArmed) { xArmed = 1; $('#xload').textContent = 'もう一度押すと上書き'; $('#xmsg').textContent = `図鑑 ${ZUKAN.filter(z => sv.got && sv.got[z[0]]).length} 種・累計 ${(sv.st.keys || 0).toLocaleString()} 打鍵の記録です。今の記録は消えます。`; return; }
+  SV = sv; const b = blankSave(); SV.st = Object.assign(b.st, SV.st); for (const k of ['hi', 'got', 'played', 'seen', 'rk']) if (!SV[k] || typeof SV[k] !== 'object') SV[k] = {};
+  if (typeof SV.nm !== 'string') SV.nm = '';
+  persist(); xArmed = 0; $('#xload').textContent = '読み込む'; $('#xmsg').textContent = '読み込みました！'; $('#xout').value = exportCode(); paintSel();
+});
 document.querySelectorAll('#start').forEach(e => e.addEventListener('click', () => { audioInit(); if (G.scene === 'title' || G.scene === 'result') startGame(); }));
 
 /* ===================== メインループ ===================== */
@@ -870,7 +1421,7 @@ function frame(now) {
   } else if (G.scene === 'playing') {
     G.time -= dt; G.elapsed += dt;
     if (G.m) { // 寿司が流れる。左に抜けたら失敗
-      G.wordT += dt * (G.fever > 0 ? .65 : 1) * (1 + Math.min(.25, G.elapsed / 240));
+      G.wordT += dt * (G.fever > 0 ? .65 : 1) * beltRate(G.elapsed);
       const p = Math.min(1, G.wordT / G.wordDur), dish = $('#dish');
       G.dishX = (W + 10) + (-300 - (W + 10)) * p;
       dish.style.transform = `translateX(${G.dishX}px)`; dish.classList.toggle('urgent', p > .72);
@@ -878,11 +1429,11 @@ function frame(now) {
     }
     if (G.fever > 0) {
       G.fever -= dt; rainT += dt;
-      while (rainT > .14) { rainT -= .14; parts.push({ t: 'i', a: .5, img: IM[pick(ALL.concat(DOUBLES))], x: rnd(0, W), y: -40, vx: rnd(-80, 80), vy: rnd(300, 700), rot: rnd(0, 6), vr: rnd(-6, 6), life: 3, sc: rnd(.8, 1.5), g: 200 }); }
+      while (rainT > .14) { rainT -= .14; parts.push({ t: 'i', a: .5, img: IM[pick(DECOR)], x: rnd(0, W), y: -40, vx: rnd(-80, 80), vy: rnd(300, 700), rot: rnd(0, 6), vr: rnd(-6, 6), life: 3, sc: rnd(.8, 1.5), g: 200 }); }
       if (G.fever <= 0) { G.fever = 0; popup('FEVER終了', '#ffffff'); }
     }
     const sec = Math.ceil(G.time);
-    if (sec !== G.lastSec) { G.lastSec = sec; if (sec <= 5 && sec > 0) { sfxBeep(false); addShake(5); if (sec === 5) say('ラストだ！！', 4); } }
+    if (sec !== G.lastSec) { G.lastSec = sec; if (sec <= 5 && sec > 0) { sfxBeep(false); addShake(5); if (sec === 5) call('last', 4); } }
     if (G.time <= 0) { G.time = 0; hud(); finish(); } else hud();
   }
   // shake
@@ -892,10 +1443,10 @@ function frame(now) {
   chefTick(now); drawBG(dt); drawParts(dt);
   requestAnimationFrame(frame);
 }
-showHiLine(); selCourse(1);
+loadSel(); paintSel();
 requestAnimationFrame(frame);
 // 検証用フック
-window.__dopa = { G, Matcher, buildTokens, startGame };
+window.__dopa = { G, Matcher, buildTokens, startGame, beginPlay, finish, nextWord, showResult, rkSubmit, get SV() { return SV; } };
 </script>
 </body>
 </html>
