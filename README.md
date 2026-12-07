@@ -2,7 +2,7 @@
 
 寿司が流れてくるタイピングゲームです。ネオンと祭りをごちゃ混ぜにして、ドパドパ感を足しました。ブラウザだけで動きます（インストール不要）。
 
-**▶ 遊ぶ：https://ot0ya.github.io/dopa-sushida/**
+**▶ 遊ぶ：https://ot0games.github.io/dopa-sushida/**
 
 ## 遊び方
 - モード・むずかしさ（梅・竹・松）・シャリを選び、`Enter` か `Space` で開始します。
