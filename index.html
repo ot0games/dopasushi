@@ -237,6 +237,33 @@ a.mbtn{text-decoration:none;display:inline-block}
 #xbox textarea{width:100%;height:84px;font:13px/1.4 ui-monospace,Menlo,monospace;color:#fff;background:#00000088;border:2px solid #ffffff44;border-radius:10px;padding:8px;resize:vertical;word-break:break-all}
 #xbox .row{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
 #xmsg{min-height:1.5em;color:var(--cyan)}
+/* スマホのキーボード */
+#kbd{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none;z-index:-1}
+#kbhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:22;background:#1d0a27f2;border:3px solid var(--yellow);border-radius:18px;
+  padding:12px 18px;font-size:17px;text-align:center;white-space:nowrap;box-shadow:0 0 24px #ffe14d88;pointer-events:none}
+#kbhint small{display:block;font-size:12px;color:var(--cyan);margin-top:4px}
+.touch #hud{top:6px;padding:0 8px;gap:8px}
+.touch .box{padding:2px 10px;border-width:2px}
+.touch .box small{font-size:9px}
+.touch #score{font-size:24px}
+.touch #best{font-size:16px!important}
+.touch #timebar{height:14px;border-width:2px}
+.touch #timetxt{font-size:20px}
+.touch #lane{top:62px;height:118px}
+.touch #dish{transform-origin:0 100%}
+.touch #simg{max-height:76px;width:auto!important;height:auto!important;max-width:170px}
+.touch #plate{width:200px;height:36px}
+.touch #wordbox{top:186px;width:96vw}
+.touch #jp{font-size:30px;margin-bottom:4px}
+.touch #kana{font-size:14px}
+.touch #romaji{font-size:26px;padding:2px 14px 6px;border-radius:12px}
+.touch #comboBox{top:66px;left:6px;z-index:3}
+.touch #comboNum{font-size:34px;-webkit-text-stroke:1px #6b0030}
+.touch #comboLbl{font-size:10px;letter-spacing:.2em}
+.touch #mult{font-size:13px;padding:0 8px;margin-top:2px}
+.touch #gauge,.touch #feverTag{display:none}
+.touch #popup{top:120px;font-size:40px}
+.touch #toast{bottom:auto;top:60px;font-size:13px}
 /* 𝕏 で共有 */
 .mbtn.xshare{border-color:#fff;background:#000}
 @media (max-width:600px){#share h2{margin-top:46px}}
@@ -400,6 +427,7 @@ a.mbtn{text-decoration:none;display:inline-block}
       <p>10コンボごとに倍率UP、30コンボで <b style="color:#ffe14d">大トロFEVER</b>（得点2倍）。右下の「音量」で、BGM と効果音を調整できます。</p>
       <p>打ち切ったネタは <b style="color:#ffe14d">お寿司図鑑</b> に載ります。打った数・瞬間の速さ・スコア・コンボで、新しいネタ・モード・シャリが解放されます。</p>
       <p>記録はこのブラウザに保存されます。別の端末やブラウザに移すときは「記録の引き継ぎ」のコードを使ってください。</p>
+      <p>スマホ・タブレットでは、スタートすると画面のキーボードが出ます。英字（ローマ字）のキーボードで打ってください。</p>
       <p>M でミュート　／　Esc でタイトルに戻る　／　キーが反応しないときは、画面を一度クリックしてください。</p>
     </details>
     <div id="hiline"></div>
@@ -459,6 +487,8 @@ a.mbtn{text-decoration:none;display:inline-block}
     </div>
   </div>
   <div id="toast"></div>
+  <input id="kbd" type="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="タイピング入力">
+  <div id="kbhint" class="hidden">👆 画面をタップするとキーボードが出ます<small>英字（ローマ字）キーボードで打ってください</small></div>
   <div id="mute" title="音量の調整（M でミュート）">🔊 音量</div>
   <div id="volpanel" class="hidden">
     <div class="vtitle"><span>音量</span><span id="volx" title="閉じる">✕</span></div>
@@ -1561,6 +1591,7 @@ function startGame() {
   cv.classList.remove('fever'); hud();
   setDecor(); initBelt();
   $('#dish').style.transform = `translateX(${W + 10}px)`; bubT = 0; bubP = 0; moodUntil = 0; call('start', 5);
+  kbOpen();   // スマホはタップの中でフォーカスしないとキーボードが出ない
 }
 function beginPlay() {
   G.scene = 'playing'; $('#wordbox').classList.remove('hidden'); nextWord(); bgmStart();
@@ -1620,7 +1651,7 @@ function onMiss() {
   spark(...wordCenter(), 16, 400, .5);
 }
 function finish() {
-  G.scene = 'over'; bgmStop(); sfxEnd(); call('end', 5); mood('h', 2000); G.fever = 0; cv.classList.remove('fever');
+  G.scene = 'over'; kbClose(); bgmStop(); sfxEnd(); call('end', 5); mood('h', 2000); G.fever = 0; cv.classList.remove('fever');
   banner('TIME UP!!', '#ff3b2b', 1.6); flash('white'); addShake(30);
   setTimeout(showResult, 1700);
 }
@@ -1672,7 +1703,7 @@ function showResult() {
   confetti(100);
 }
 function toTitle() {
-  G.scene = 'title'; bgmStop(); cv.classList.remove('fever'); G.fever = 0;
+  G.scene = 'title'; kbClose(); bgmStop(); cv.classList.remove('fever'); G.fever = 0;
   $('#game').classList.add('hidden'); $('#result').classList.add('hidden'); $('#title').classList.remove('hidden'); paintSel();
 }
 function showHiLine() { const f = c => getHi(c).toLocaleString(); $('#hiline').textContent = `ハイスコア（${MODES[G.mode].name}）：梅 ${f(0)} ／ 竹 ${f(1)} ／ 松 ${f(2)}`; }
@@ -1908,11 +1939,38 @@ function codeToCh(code) {
   return null;
 }
 addEventListener('pointerdown', audioInit, true);
+/* スマホ・タブレット：見えない入力欄にフォーカスして、画面のキーボードを出す */
+const IS_TOUCH = matchMedia('(pointer:coarse)').matches;
+document.documentElement.classList.toggle('touch', IS_TOUCH);
+const kbd = $('#kbd');
+const inPlay = () => G.scene === 'countdown' || G.scene === 'playing';
+function kbOpen() { if (IS_TOUCH && inPlay()) { try { kbd.focus({ preventScroll: true }); } catch (e) { kbd.focus(); } } kbHint(); }
+function kbClose() { if (document.activeElement === kbd) kbd.blur(); kbHint(); }
+function kbHint() { $('#kbhint').classList.toggle('hidden', !(IS_TOUCH && inPlay() && document.activeElement !== kbd)); }
+kbd.addEventListener('focus', kbHint); kbd.addEventListener('blur', () => setTimeout(kbHint, 50));
+addEventListener('pointerdown', e => { if (IS_TOUCH && inPlay() && !e.target.closest('button,a,#mute,#volpanel')) kbOpen(); });
+function typeCh(ch) { // 1文字打ったときの処理（キーボードでも画面のキーボードでも同じ）
+  if (G.scene !== 'playing' || !G.m) return;
+  const r = G.m.press(ch);
+  if (r === 'miss') onMiss(); else onCorrect(r);
+  hud();
+}
+kbd.addEventListener('input', e => { // 画面のキーボードは keydown で文字が分からないことがあるので、入力欄の中身から読む
+  if (e.isComposing) return;
+  const v = kbd.value; kbd.value = '';
+  for (const ch of v.toLowerCase()) if (/[a-z-]/.test(ch)) typeCh(ch);
+});
+kbd.addEventListener('compositionend', () => { kbd.value = ''; });
+// キーボードが出て見える範囲が変わったら、ゲーム画面をその範囲に合わせる
+if (window.visualViewport) {
+  const fitVV = () => { const vv = visualViewport; stage.style.top = vv.offsetTop + 'px'; stage.style.height = vv.height + 'px'; stage.style.bottom = 'auto'; };
+  visualViewport.addEventListener('resize', fitVV); visualViewport.addEventListener('scroll', fitVV); fitVV();
+}
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const c = e.code;
   if (e.target.id === 'rkname') { if (c === 'Escape') e.target.blur(); else { if (c === 'Enter' && !e.isComposing) { e.preventDefault(); rkSubmit(); } return; } }   // ランキングの名前入力中（日本語の変換確定の Enter は除く）
-  if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) && c !== 'Escape') return;   // 引き継ぎコードの入力中
+  if (e.target.id !== 'kbd' && /^(TEXTAREA|INPUT)$/.test(e.target.tagName) && c !== 'Escape') return;   // 引き継ぎコードの入力中
   audioInit();
   if (c === 'Tab' || c === 'Space' || c === 'Enter' || c === 'Escape') e.preventDefault();
   if (e.repeat) return;
@@ -1937,9 +1995,8 @@ addEventListener('keydown', e => {
   } else if (G.scene === 'playing') {
     if (c === 'Escape') { toTitle(); return; }
     const ch = codeToCh(c); if (!ch) return;
-    const r = G.m.press(ch);
-    if (r === 'miss') onMiss(); else onCorrect(r);
-    hud();
+    e.preventDefault();   // 入力欄に文字を入れない（input でもう一度数えないように）
+    typeCh(ch);
   } else if (G.scene === 'countdown' && c === 'Escape') toTitle();
 });
 function toggleMute() { muted = !muted; applyVol(); $('#mute').textContent = (muted ? '🔇' : '🔊') + ' 音量'; $('#vmute').textContent = muted ? 'ミュート解除（M）' : 'ミュートにする（M）'; }
