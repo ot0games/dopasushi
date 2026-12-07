@@ -237,6 +237,15 @@ a.mbtn{text-decoration:none;display:inline-block}
 #xbox textarea{width:100%;height:84px;font:13px/1.4 ui-monospace,Menlo,monospace;color:#fff;background:#00000088;border:2px solid #ffffff44;border-radius:10px;padding:8px;resize:vertical;word-break:break-all}
 #xbox .row{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
 #xmsg{min-height:1.5em;color:var(--cyan)}
+/* 𝕏 で共有 */
+.mbtn.xshare{border-color:#fff;background:#000}
+@media (max-width:600px){#share h2{margin-top:46px}}
+.mbtn.xshare:hover{border-color:var(--yellow);background:#1a1a1a}
+#shimg{width:min(760px,92vw);aspect-ratio:1200/675;border-radius:14px;border:3px solid var(--gold);box-shadow:0 0 30px #ff2d9577;background:#14061c}
+.shrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.shrow .mbtn{font-size:clamp(15px,1.8vw,21px);padding:8px 22px}
+.shrow .go{background:#000;border-color:#fff;box-shadow:0 0 18px #ffffff55}
+#shnote{width:min(720px,92vw);min-height:3em;font-size:clamp(13px,1.5vw,17px);line-height:1.6;color:var(--cyan);font-weight:700}
 /* ランキング */
 .rktabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
 .rktabs .mbtn{padding:4px 16px}
@@ -409,7 +418,7 @@ a.mbtn{text-decoration:none;display:inline-block}
       <div id="rkmsg"></div></div>
     <div id="unlocks"></div>
     <div id="stats"></div>
-    <div id="rbtns"><button class="mbtn go" type="button" id="rAgain">▶ もう一回<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rTitle">🏠 タイトルへ<kbd>Esc</kbd></button><button class="mbtn" type="button" id="rZukan">📖 図鑑<kbd>Z</kbd></button><button class="mbtn" type="button" id="rRank">🏆 ランキング<kbd>L</kbd></button><a class="mbtn ofuse hidden" target="_blank" rel="noopener">💌 楽しかったら作者を応援</a></div>
+    <div id="rbtns"><button class="mbtn go" type="button" id="rAgain">▶ もう一回<kbd>Enter</kbd></button><button class="mbtn" type="button" id="rTitle">🏠 タイトルへ<kbd>Esc</kbd></button><button class="mbtn" type="button" id="rZukan">📖 図鑑<kbd>Z</kbd></button><button class="mbtn" type="button" id="rRank">🏆 ランキング<kbd>L</kbd></button><button class="mbtn xshare" type="button" id="rShare">𝕏 で共有<kbd>S</kbd></button><a class="mbtn ofuse hidden" target="_blank" rel="noopener">💌 楽しかったら作者を応援</a></div>
   </div>
   <div class="layer screen ov hidden" id="zukan">
     <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
@@ -419,6 +428,13 @@ a.mbtn{text-decoration:none;display:inline-block}
     <div id="zgrid"></div>
   </div>
   <div id="zdetail" class="hidden"><div class="zd"><img id="zdimg" alt=""><h4 id="zdname"></h4><div class="zk">ドパ豆知識</div><p id="zdtext"></p><button class="mbtn" type="button" id="zdclose">閉じる</button></div></div>
+  <div class="layer screen ov hidden" id="share">
+    <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
+    <h2>𝕏 で共有</h2>
+    <img id="shimg" alt="結果の画像">
+    <div class="shrow"><button class="mbtn go" type="button" id="shGo"></button><button class="mbtn" type="button" id="shSave">💾 画像を保存</button></div>
+    <p id="shnote"></p>
+  </div>
   <div class="layer screen ov hidden" id="ranking">
     <button class="mbtn ovclose" type="button" data-close>✕ 閉じる（Esc）</button>
     <h2>ランキング</h2>
@@ -1186,7 +1202,7 @@ function showResult() {
   const th = RANK_TH[G.mode][G.course]; let ri = 0; th.forEach((v, i) => { if (sc >= v) ri = i; });
   const godMiss = ri === 11 && acc < GOD_ACC; if (godMiss) ri = 10;   // 点は届いても、正確率が足りなければ大将どまり
   const r = [th[ri], RANK_NAMES[ri][0], RANK_NAMES[ri][1]];
-  G.rankName = r[1]; G.acc = acc; rkPrepare(sc);
+  G.rankName = r[1]; G.acc = acc; G.rankCm = r[2]; G.final = sc; G.isHi = isHi; rkPrepare(sc);
   $('#game').classList.add('hidden'); $('#result').classList.remove('hidden'); G.scene = 'result';
   $('#rank').textContent = r[1]; $('#rcm').textContent = r[2];
   $('#rmode').textContent = `${MODES[G.mode].name} ／ ${['梅', '竹', '松'][G.course]} ／ シャリ：${SHARIS[G.shari]}`;
@@ -1285,11 +1301,113 @@ function renderRank() {
   const me = $('#rktable tr.me'); if (me) me.scrollIntoView({ block: 'center' });
 }
 
+/* ===================== 𝕏 で共有（結果の画像を作って、スマホは共有メニュー、PCはコピーして𝕏の投稿画面を開く） ===================== */
+const GAME_URL = 'https://ot0games.github.io/dopasushi/';
+const shareURL = () => /^https?:/.test(location.href) && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname : GAME_URL;
+const isTouch = () => matchMedia('(pointer:coarse)').matches;
+let SH = null;   // { url: 画像のdataURL, blob, text }
+function shareText() {
+  return `ドパスシ！で「${G.rankName}」になった🍣\n${MODES[G.mode].name}・${['梅', '竹', '松'][G.course]}コース ${G.final.toLocaleString()}点（正確率${G.acc}%・最高${G.maxCombo}コンボ）\n#ドパスシ`;
+}
+const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+async function drawCard() { // 1200×675（𝕏 の横長画像の比率）
+  const W2 = 1200, H2 = 675, c = document.createElement('canvas'); c.width = W2; c.height = H2;
+  const x = c.getContext('2d'), F = '"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+  // 背景
+  let g = x.createRadialGradient(W2 / 2, H2 * .42, 40, W2 / 2, H2 / 2, 760); g.addColorStop(0, '#4a0f4a'); g.addColorStop(.55, '#1a0628'); g.addColorStop(1, '#07020c');
+  x.fillStyle = g; x.fillRect(0, 0, W2, H2);
+  x.save(); x.globalAlpha = .07; x.strokeStyle = '#fff'; x.lineWidth = 2;
+  for (let i = -H2; i < W2; i += 46) { x.beginPath(); x.moveTo(i, H2); x.lineTo(i + H2, 0); x.stroke(); }
+  x.restore();
+  // 寿司の絵（今回図鑑に載ったネタ、なければ今のモードのネタ）
+  const keys = [...new Set(G.newGot.concat(modeImages()))].filter(k => SUSHI_DATA[k] && !k.startsWith('v_'));
+  for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
+  const ims = (await Promise.all(keys.slice(0, 6).map(k => loadImg(SUSHI_DATA[k])))).filter(Boolean);
+  const spots = [[150, 560, -.18], [1050, 560, .16], [120, 150, .12], [1080, 150, -.1], [330, 610, .05], [870, 610, -.06]];
+  ims.forEach((im, i) => {
+    const [cx, cy, rot] = spots[i], k = Math.min(210 / im.naturalWidth, 130 / im.naturalHeight);
+    x.save(); x.translate(cx, cy); x.rotate(rot); x.globalAlpha = i < 4 ? .95 : .55;
+    x.shadowColor = '#ff2d95'; x.shadowBlur = 24; x.drawImage(im, -im.naturalWidth * k / 2, -im.naturalHeight * k / 2, im.naturalWidth * k, im.naturalHeight * k); x.restore();
+  });
+  // 枠
+  x.strokeStyle = '#ffc83d'; x.lineWidth = 10; x.shadowColor = '#ffc83d'; x.shadowBlur = 26; x.strokeRect(18, 18, W2 - 36, H2 - 36); x.shadowBlur = 0;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const txt = (t, px, cx, cy, fill, stroke, sw, italic) => {
+    x.font = `${italic ? 'italic ' : ''}900 ${px}px ${F}`;
+    if (stroke) { x.lineJoin = 'round'; x.strokeStyle = stroke; x.lineWidth = sw; x.strokeText(t, cx, cy); }
+    x.fillStyle = fill; x.fillText(t, cx, cy);
+  };
+  const fit = (t, px, maxW, italic) => { x.font = `${italic ? 'italic ' : ''}900 ${px}px ${F}`; const w = x.measureText(t).width; return w > maxW ? Math.floor(px * maxW / w) : px; };
+  // ロゴ
+  g = x.createLinearGradient(0, 40, 0, 120); g.addColorStop(0, '#fff'); g.addColorStop(.45, '#ffe14d'); g.addColorStop(1, '#ff2d95');
+  x.shadowColor = '#ff2d95'; x.shadowBlur = 20; txt('ドパスシ！', 76, W2 / 2, 84, g, '#1a0020', 10, true); x.shadowBlur = 0;
+  const sub = `${MODES[G.mode].name} ／ ${['梅', '竹', '松'][G.course]}コース ／ シャリ：${SHARIS[G.shari]}`;
+  txt(sub, fit(sub, 26, 760), W2 / 2, 146, '#2df3ff');
+  // ランク
+  x.shadowColor = '#ff2d95'; x.shadowBlur = 30;
+  txt(G.rankName, fit(G.rankName, 150, 820, true), W2 / 2, 262, '#ffe14d', '#1a0020', 14, true); x.shadowBlur = 0;
+  txt(G.rankCm, fit(G.rankCm, 30, 760), W2 / 2, 352, '#ffd0ec');
+  // 点数
+  x.shadowColor = '#ff2d95'; x.shadowBlur = 24; txt(G.final.toLocaleString() + ' 点', 104, W2 / 2, 446, '#fff', '#1a0020', 8); x.shadowBlur = 0;
+  if (G.isHi) txt('★ 自己ベスト更新！ ★', 30, W2 / 2, 512, '#ffe14d');
+  // 数字の帯
+  const st = [['正確率', G.acc + '%'], ['最高コンボ', G.maxCombo], ['打鍵/秒', (G.keys / Math.max(1, G.elapsed)).toFixed(1)], ['瞬間速度', G.peak.toFixed(1)]];
+  const bw = 170, by = 560, bx0 = W2 / 2 - bw * st.length / 2;
+  st.forEach(([a, b], i) => {
+    const cx = bx0 + bw * i + bw / 2;
+    x.fillStyle = '#00000088'; x.strokeStyle = '#ffffff44'; x.lineWidth = 2;
+    x.beginPath(); x.roundRect ? x.roundRect(cx - bw / 2 + 8, by - 34, bw - 16, 72, 14) : x.rect(cx - bw / 2 + 8, by - 34, bw - 16, 72); x.fill(); x.stroke();
+    txt(a, 17, cx, by - 14, '#2df3ff'); txt(String(b), 30, cx, by + 16, '#fff');
+  });
+  txt(shareURL().replace(/^https?:\/\//, ''), 20, W2 / 2, 632, '#ffffffaa');
+  const url = c.toDataURL('image/png');
+  const bin = atob(url.split(',')[1]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return { url, blob: new Blob([u8], { type: 'image/png' }) };
+}
+async function openShare() {
+  if (G.scene !== 'result') return;
+  openOv('share'); SH = null;
+  $('#shimg').removeAttribute('src'); $('#shnote').textContent = '画像を作っています…'; $('#shGo').disabled = true;
+  try { const card = await drawCard(); SH = Object.assign(card, { text: shareText() }); }
+  catch (e) { $('#shnote').textContent = '画像を作れませんでした。もう一度お試しください。'; return; }
+  $('#shimg').src = SH.url; $('#shGo').disabled = false;
+  const file = new File([SH.blob], 'dopasushi.png', { type: 'image/png' });
+  SH.native = isTouch() && navigator.canShare && navigator.canShare({ files: [file] });
+  SH.file = file;
+  $('#shGo').textContent = SH.native ? '𝕏 などに共有する' : '画像をコピーして 𝕏 を開く';
+  $('#shnote').textContent = SH.native ? '共有メニューから 𝕏 を選ぶと、この画像つきで投稿できます。'
+    : 'ボタンを押すと画像がコピーされ、𝕏 の投稿画面が開きます。投稿欄で ⌘V（Windows は Ctrl+V）を押すと画像が貼りつきます。';
+}
+function shareGo() {
+  if (!SH) return;
+  const text = SH.text, url = shareURL();
+  if (SH.native) {
+    navigator.share({ files: [SH.file], text: text + '\n' + url }).catch(e => { if (e && e.name !== 'AbortError') $('#shnote').textContent = '共有できませんでした。「画像を保存」してから 𝕏 に貼りつけてください。'; });
+    return;
+  }
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': SH.blob })]).then(
+        () => { $('#shnote').textContent = '画像をコピーしました！ 𝕏 の投稿欄で ⌘V（Windows は Ctrl+V）を押して貼りつけてください。'; },
+        () => { $('#shnote').textContent = '画像をコピーできませんでした。「画像を保存」して、𝕏 の投稿画面で画像を添付してください。'; });
+      copied = true;
+    }
+  } catch (e) {}
+  if (!copied) $('#shnote').textContent = 'このブラウザは画像のコピーに対応していません。「画像を保存」して、𝕏 の投稿画面で画像を添付してください。';
+  window.open('https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
+}
+function shareSave() {
+  if (!SH) return;
+  const a = document.createElement('a'); a.href = SH.url; a.download = `dopasushi_${G.final}.png`; document.body.appendChild(a); a.click(); a.remove();
+  $('#shnote').textContent = '画像を保存しました。𝕏 の投稿画面で、この画像を添付してください。';
+}
+
 /* ===================== 図鑑 ===================== */
 let ztab = 's';
 let ovBack = 'title';
 function openOv(id) { if (G.scene === 'title' || G.scene === 'result') ovBack = G.scene; $('#' + id).classList.remove('hidden'); G.scene = id; }
-function closeOv() { $('#zukan').classList.add('hidden'); $('#xfer').classList.add('hidden'); $('#ranking').classList.add('hidden'); $('#zdetail').classList.add('hidden'); G.scene = ovBack; if (ovBack === 'title') paintSel(); }
+function closeOv() { $('#zukan').classList.add('hidden'); $('#xfer').classList.add('hidden'); $('#ranking').classList.add('hidden'); $('#share').classList.add('hidden'); $('#zdetail').classList.add('hidden'); G.scene = ovBack; if (ovBack === 'title') paintSel(); }
 function openZukan() { openOv('zukan'); renderZukan(); }
 function renderZukan() {
   const st = SV.st;
@@ -1345,7 +1463,7 @@ addEventListener('keydown', e => {
   if (c === 'Tab' || c === 'Space' || c === 'Enter' || c === 'Escape') e.preventDefault();
   if (e.repeat) return;
   if (c === 'KeyM' && G.scene !== 'playing') { toggleMute(); return; }
-  if (G.scene === 'zukan' || G.scene === 'xfer' || G.scene === 'ranking') {
+  if (G.scene === 'zukan' || G.scene === 'xfer' || G.scene === 'ranking' || G.scene === 'share') {
     if (c === 'Escape') { if (!$('#zdetail').classList.contains('hidden')) $('#zdetail').classList.add('hidden'); else closeOv(); }
     return;
   }
@@ -1361,7 +1479,7 @@ addEventListener('keydown', e => {
     else if (c === 'Enter' || c === 'Space') startGame();
   } else if (G.scene === 'result') {
     if (rkPend && (c === 'Enter' || c === 'Space')) { $('#rkname').focus(); return; }   // 名前の登録がまだ
-    if (c === 'Enter' || c === 'Space') startGame(); else if (c === 'Escape') toTitle(); else if (c === 'KeyZ') openZukan(); else if (c === 'KeyL') openRank();
+    if (c === 'Enter' || c === 'Space') startGame(); else if (c === 'Escape') toTitle(); else if (c === 'KeyZ') openZukan(); else if (c === 'KeyL') openRank(); else if (c === 'KeyS') openShare();
   } else if (G.scene === 'playing') {
     if (c === 'Escape') { toTitle(); return; }
     const ch = codeToCh(c); if (!ch) return;
@@ -1392,6 +1510,9 @@ $('#bZukan').addEventListener('click', () => { audioInit(); openZukan(); });
 $('#bXfer').addEventListener('click', () => { audioInit(); openXfer(); });
 $('#bRank').addEventListener('click', () => { audioInit(); openRank(); });
 $('#rRank').addEventListener('click', () => { if (G.scene === 'result') openRank(); });
+$('#rShare').addEventListener('click', () => { if (G.scene === 'result') openShare(); });
+$('#shGo').addEventListener('click', shareGo);
+$('#shSave').addEventListener('click', shareSave);
 $('#rkok').addEventListener('click', rkSubmit);
 $('#rkskip').addEventListener('click', () => { rkPend = null; $('#rkname').blur(); $('#rkentry').classList.add('hidden'); });
 document.querySelectorAll('[data-rm]').forEach(e => e.addEventListener('click', () => { rkView.m = e.dataset.rm; renderRank(); }));
